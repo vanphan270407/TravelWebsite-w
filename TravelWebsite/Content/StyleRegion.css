@@ -1,0 +1,25 @@
+﻿body {
+    margin:0;
+}
+.ND_Region {
+    display: flex;
+    gap:20px;
+    width:90%;
+}
+.Loc_tour {
+    width: 25%;
+    background-color: #ff0000;
+    border-radius: 16px;
+}
+.MAIN_Mien {
+    width: 75%;
+}
+.Tour_noibat_mien {
+    display:flex;
+    flex-wrap:wrap;
+    background-color: #fefcdf;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+

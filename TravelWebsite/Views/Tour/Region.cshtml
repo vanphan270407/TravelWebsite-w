@@ -1,0 +1,28 @@
+﻿@model IEnumerable<TravelWebsite.Models.Tour>
+
+@{
+    Layout = "~/Views/Shared/tour_TrangItems.cshtml";
+}
+<!--Gắn link css-->
+<link href="~/Content/StyleRegion.css" rel="stylesheet"/>
+<div class="ND_Region">
+    <div class="Loc_tour"></div>
+    <div class="MAIN_Mien" >
+
+        <div class="Tour_noibat_mien">
+            @foreach (var tour in Model)
+            {
+
+                <div class="TOUR-NB">
+                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
+                    <div class="ndung_tour">
+                        <p>@tour.TourName</p>
+                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+

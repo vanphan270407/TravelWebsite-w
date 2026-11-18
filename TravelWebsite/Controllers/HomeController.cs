@@ -26,5 +26,6 @@ namespace TravelWebsite.Controllers
 
             return View();
         }
+        
     }
 }

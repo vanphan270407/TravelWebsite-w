@@ -1,0 +1,89 @@
+﻿@model IEnumerable<TravelWebsite.Models.Tour>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/tour_TrangItems.cshtml";
+}
+<link href="~/Content/StyleIndex.css" rel="stylesheet" />
+<div class="MAIN_BaMien"> <!--Div bọc 3 miền-->
+    <!--Miền Bắc-->
+    <div class="MAIN_NOIBAT">
+        <div class="ND_TourRegion">
+            <span>CÁC TOURS DU LỊCH TRỌN GÓI MIỀN BẮC</span>
+            @Html.ActionLink("Xem Thêm -->",
+           "Region",
+           "Tour",
+           new { region = "MienBac" },
+           new { @class = "btn-xemthem" }
+           )
+        </div>
+
+        <div class="Tour_noibat">
+            @foreach (var tour in ViewBag.MienBac)
+            {
+
+                <div class="TOUR-NB">
+                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
+                    <div class="ndung_tour">
+                        <p>@tour.TourName</p>
+                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!--Miền Trung-->
+    <div class="MAIN_NOIBAT">
+        <div class="ND_TourRegion">
+            <span>CÁC TOURS DU LỊCH TRỌN GÓI MIỀN TRUNG</span>
+            @Html.ActionLink("Xem Thêm -->",
+           "Region",
+           "Tour",
+           new { region = "MienNam" },
+           new { @class = "btn-xemthem" }
+           )
+        </div>
+        <div class="Tour_noibat">
+            <!--Các Tour Miền Trung ở trang 3 miền-->
+            @foreach (var tour in ViewBag.MienTrung)
+            {
+
+                <div class="TOUR-NB">
+                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
+                    <div class="ndung_tour">
+                        <p>@tour.TourName</p>
+                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!--Miền Nam-->
+    <div class="MAIN_NOIBAT">
+        <div class="ND_TourRegion">
+            <span>CÁC TOURS DU LỊCH TRỌN GÓI MIỀN NAM</span>
+            @Html.ActionLink("Xem Thêm -->",
+            "Region",
+            "Tour",
+            new { region = "MienNam" },
+            new { @class = "btn-xemthem" }
+            )
+        </div>
+        <div class="Tour_noibat">
+            <!--Các Tour Miền Trung ở trang 3 miền-->
+            @foreach (var tour in ViewBag.MienNam)
+            {
+
+                <div class="TOUR-NB">
+                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
+                    <div class="ndung_tour">
+                        <p>@tour.TourName</p>
+                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+

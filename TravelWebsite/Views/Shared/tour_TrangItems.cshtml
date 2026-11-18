@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/StyleTourTragItems.css" rel="stylesheet" />
+    <link href="~/Content/StyleIndex.css" rel="stylesheet" />
+    <link href="~/Content/StyleRegion.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="banner">
+        <div class="breadcrumb">
+            @Html.ActionLink("TRANG CHỦ", "Index", "Home")
+            /
+            @Html.ActionLink("DU LỊCH", "Index", "Tour")
+            @if(ViewBag.RegionName !=null)
+            {
+                <span>/@ViewBag.RegionName</span>
+            }
+        </div>
+        <div class="ND_banner">
+            <h2>DU LỊCH TRONG NƯỚC VIỆT NAM</h2><!--Điền tên banner theo điều hướng-->
+        </div>
+        
+    </div>
+    <div id="Tour_Contain">
+        
+        <div>
+            @RenderBody()
+        </div>
+    </div>
+</body>
+</html>

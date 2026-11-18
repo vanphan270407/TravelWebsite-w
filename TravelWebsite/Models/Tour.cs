@@ -22,11 +22,17 @@ namespace TravelWebsite.Models
         }
     
         public int TourId { get; set; }
-        public int CategoryId { get; set; }
+        public int CategoryId { get; set; } 
         public string TourName { get; set; }
         public decimal Price { get; set; }
         public string Description { get; set; }
-    
+        public string ImageUrl { get; set; }
+        //??a ?i?m kh?i hành
+        public int LocationID { get; set; }
+        public string Duration { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booking> Bookings { get; set; }
         public virtual Category Category { get; set; }
