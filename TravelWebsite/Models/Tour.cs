@@ -19,6 +19,7 @@ namespace TravelWebsite.Models
         {
             this.Bookings = new HashSet<Booking>();
             this.Reviews = new HashSet<Review>();
+            this.TourItineraries = new HashSet<TourItinerary>();
         }
     
         public int TourId { get; set; }
@@ -32,5 +33,7 @@ namespace TravelWebsite.Models
         public virtual Category Category { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Review> Reviews { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TourItinerary> TourItineraries { get; set; }
     }
 }
