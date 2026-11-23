@@ -1,0 +1,37 @@
+﻿@model TravelWebsite.Models.BusBooking
+
+@{
+    ViewBag.Title = "Chi tiết đặt vé xe";
+}
+
+<h2 class="mt-4">Chi tiết đơn đặt vé xe #@Model.BusBookingId</h2>
+
+<table class="table table-bordered w-75">
+    <tr><th style="width:200px">Tên khách hàng</th><td>@Model.CustomerName</td></tr>
+    <tr><th>Số điện thoại</th><td>@Model.Phone</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+    <tr><th>Nhà xe</th><td>@Model.BusTrip.Company</td></tr>
+    <tr><th>Loại xe</th><td>@Model.BusTrip.BusType</td></tr>
+    <tr><th>Hành trình</th><td>@Model.BusTrip.DepartureCity → @Model.BusTrip.ArrivalCity</td></tr>
+    <tr><th>Ngày đi</th><td>@string.Format("{0:dd/MM/yyyy}", Model.TravelDate)</td></tr>
+    <tr><th>Giờ xuất bến</th><td>@(Model.BusTrip.DepartureTime.ToString("hh\\:mm"))</td></tr>
+    <tr><th>Giờ đến</th><td>@(Model.BusTrip.ArrivalTime.ToString("hh\\:mm"))@(Model.BusTrip.ArrivalTime < Model.BusTrip.DepartureTime ? " (hôm sau)" : "")</td></tr>
+    <tr><th>Số ghế</th><td>@Model.NumberOfSeats</td></tr>
+    <tr><th>Giá mỗi vé</th><td>@string.Format("{0:#,##0}", Model.BusTrip.Price) đ</td></tr>
+    <tr><th>Tổng tiền</th><td>@string.Format("{0:#,##0}", Model.TotalAmount) đ</td></tr>
+    <tr><th>Ngày đặt</th><td>@string.Format("{0:dd/MM/yyyy HH:mm}", Model.BookingDate)</td></tr>
+    <tr><th>Trạng thái</th><td>@Model.Status</td></tr>
+    <tr><th>Ghi chú</th><td>@Model.Note</td></tr>
+</table>
+
+@if (Model.Status == "Pending")
+{
+    using (Html.BeginForm("Pay", "Payment", FormMethod.Post, new { @class = "mb-3" }))
+    {
+        <input type="hidden" name="orderType" value="Bus" />
+        <input type="hidden" name="orderId" value="@Model.BusBookingId" />
+        <button type="submit" class="btn btn-success">Thanh toán</button>
+    }
+}
+
+<a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại danh sách</a>

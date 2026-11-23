@@ -1,0 +1,60 @@
+﻿@model IEnumerable<TravelWebsite.Models.PaymentTransaction>
+@using System.Linq
+
+@{
+    ViewBag.Title = "Kết quả thanh toán";
+}
+
+<h2 class="mt-4">Kết quả thanh toán</h2>
+
+@if (Model.Any())
+{
+    string method = Model.First().BankCode;
+    if (method == "BANK") { method = "Chuyển khoản ngân hàng"; }
+    if (method == "WALLET") { method = "Ví điện tử"; }
+    if (method == "CARD") { method = "Thẻ ATM / thẻ tín dụng"; }
+    if (method == "CASH") { method = "Tiền mặt"; }
+
+    <div class="alert alert-success">Thanh toán thành công @Model.Count() đơn!</div>
+
+    <table class="table table-bordered w-75">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã giao dịch</th>
+                <th>Loại đơn</th>
+                <th>Mã đơn</th>
+                <th>Số tiền</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.VnpTransactionNo</td>
+                    <td>@t.OrderType</td>
+                    <td>@t.OrderId</td>
+                    <td>@string.Format("{0:#,##0}", t.Amount) đ</td>
+                    <td>@t.Status</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="table-light">
+                <th colspan="3" class="text-end">Tổng đã thanh toán</th>
+                <th colspan="2" class="text-success">@string.Format("{0:#,##0}", Model.Sum(t => t.Amount)) đ</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p>Phương thức: <strong>@method</strong></p>
+}
+else
+{
+    <div class="alert alert-danger">Không có giao dịch nào được tạo.</div>
+}
+
+<a href="@Url.Action("Index", "History")" class="btn btn-primary">Lịch sử đặt chỗ</a>
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Về trang chủ</a>
+
+

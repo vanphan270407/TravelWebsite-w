@@ -26,6 +26,7 @@ namespace TravelWebsite.Models
         public string TourName { get; set; }
         public decimal Price { get; set; }
         public string Description { get; set; }
+        public string Duration { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booking> Bookings { get; set; }
