@@ -1,0 +1,299 @@
+﻿@model TravelWebsite.Models.ViewModels.ReviewCreateViewModel
+    @{
+    ViewBag.Title = "Create";
+}
+
+<div class="review-create-container">
+
+    <div class="review-breadcrumb">
+        @Html.ActionLink("Đánh giá tour", "Index", "Review")
+        / Viết đánh giá
+    </div>
+
+    <div class="review-form-card">
+
+        <h2>Đánh giá tour: @Model.TourName</h2>
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @using (Html.BeginForm("Create", "Review", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.HiddenFor(m => m.TourId)
+
+    <div class="review-form-group">
+
+        <label>Đánh giá của bạn:</label>
+        <div class="form-group">
+            @Html.LabelFor(m => m.CustomerName, "Tên khách hàng")
+
+            @Html.TextBoxFor(m => m.CustomerName, new
+            {
+                @class = "form-control",
+                @readonly = "readonly"
+            })
+        </div>
+        <div>
+            <label>Chọn số sao:</label>
+
+            <div id="starRating">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <span class="star" data-value="@i">★</span>
+                }
+            </div>
+
+            @Html.HiddenFor(m => m.Rating, new { id = "Rating" })
+
+            @Html.ValidationMessageFor(
+                        m => m.Rating,
+                        "",
+                        new { @class = "text-danger" }
+                    )
+        </div>
+
+    </div>
+
+            <div class="review-form-group">
+
+                <label>Nội dung đánh giá:</label>
+
+                @Html.TextAreaFor(
+                                        m => m.Comment,
+                                        new
+                                        {
+                                            placeholder = "Hãy chia sẻ trải nghiệm của bạn về chuyến đi..."
+                                        }
+                                    )
+
+                @Html.ValidationMessageFor(
+                                        m => m.Comment,
+                                        "",
+                                        new { @class = "text-danger" }
+                                    )
+
+            </div>
+
+            <button type="submit" class="btn-submit-review">
+                Gửi đánh giá
+            </button>
+        }
+
+    </div>
+
+</div>
+
+<style>
+    nav.navbar {
+        display: none;
+    }
+
+
+    /* Thông tin tour */
+    .review-tour-card {
+        display: flex;
+        flex-wrap: wrap;
+        background: white;
+        border: 1px solid #e5ebec;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .review-tour-info {
+        flex: 1;
+        min-width: 250px;
+    }
+
+        .review-tour-info h2 {
+            color: #203e50;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+    .review-average {
+        font-size: 36px;
+        font-weight: bold;
+        color: #263f4b;
+        margin: 15px 0 5px;
+    }
+
+        .review-average .star-icon {
+            color: #e9ad42;
+        }
+
+    .review-subtitle {
+        color: #718b98;
+        font-size: 15px;
+    }
+
+    /* Khu vực đánh giá */
+    .review-section {
+        background: white;
+        border: 1px solid #e5ebec;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+        .review-section h3 {
+            color: #203e50;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+    .review-item {
+        padding: 20px 0;
+        border-bottom: 1px solid #e8eeee;
+    }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+    .review-user {
+        font-weight: bold;
+        color: #294b59;
+        margin-bottom: 8px;
+    }
+
+    .review-stars {
+        color: #e9ad42;
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .review-comment {
+        color: #536873;
+        line-height: 1.6;
+        margin-bottom: 8px;
+    }
+
+    .review-date {
+        color: #98a6ac;
+        font-size: 13px;
+    }
+
+    /* Các nút */
+    .btn-write-review,
+    .btn-view-tour,
+    .btn-submit-review {
+        display: inline-block;
+        padding: 12px 22px;
+        background: #55a3a0;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .btn-write-review:hover,
+        .btn-view-tour:hover,
+        .btn-submit-review:hover {
+            background: #397f7c;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Form đánh giá */
+    .review-form-card {
+        max-width: 750px;
+        margin: 0 auto;
+        padding: 30px;
+        background: white;
+        border: 1px solid #e5ebec;
+        border-radius: 12px;
+    }
+
+        .review-form-card h2 {
+            color: #203e50;
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+    .review-form-group {
+        margin-bottom: 22px;
+    }
+
+        .review-form-group label {
+            display: block;
+            font-weight: 600;
+            color: #294b59;
+            margin-bottom: 10px;
+        }
+
+        .review-form-group textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 12px;
+            border: 1px solid #d5e0e2;
+            border-radius: 7px;
+            outline: none;
+            resize: vertical;
+        }
+
+            .review-form-group textarea:focus {
+                border-color: #55a3a0;
+            }
+
+    /* Chọn sao */
+    #starRating {
+        font-size: 35px;
+        cursor: pointer;
+    }
+
+        #starRating .star {
+            color: #d5dadd;
+        }
+
+            #starRating .star.active,
+            #starRating .star:hover {
+                color: #e9ad42;
+            }
+
+    /* Thông báo lỗi */
+    .review-create-container .text-danger {
+        color: #d9534f;
+        font-size: 14px;
+    }
+
+    .review-create-container .validation-summary-errors {
+        background: #fff3f2;
+        border: 1px solid #f2ceca;
+        border-radius: 7px;
+        padding: 12px 15px;
+        margin-bottom: 18px;
+    }
+
+</style>
+<script>
+const stars = document.querySelectorAll("#starRating .star");
+                const ratingInput = document.getElementById("Rating");
+
+                stars.forEach((star) => {
+                    star.addEventListener("click", () => {
+
+                        const value = Number(star.getAttribute("data-value"));
+
+                        if (ratingInput instanceof HTMLInputElement) {
+                            ratingInput.value = value.toString();
+                        }
+
+                        stars.forEach((s) => {
+                            const starValue = Number(s.getAttribute("data-value"));
+
+                            if (s instanceof HTMLElement) {
+                                if (starValue <= value) {
+                                    s.classList.add("active");
+                                }
+                                else {
+                                    s.classList.remove("active");
+                                }
+                            }
+                        });
+
+                    });
+                });</script>
