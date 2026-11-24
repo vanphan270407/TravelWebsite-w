@@ -21,11 +21,18 @@ namespace TravelWebsite.Models
         }
     
         public int BookingId { get; set; }
-        public int UserId { get; set; }
+        public Nullable<int> UserId { get; set; }
         public int TourId { get; set; }
         public System.DateTime BookingDate { get; set; }
         public decimal TotalAmount { get; set; }
         public string Status { get; set; }
+        public string CustomerName { get; set; }
+        public string Phone { get; set; }
+        public string Email { get; set; }
+        public Nullable<System.DateTime> DepartureDate { get; set; }
+        public Nullable<System.DateTime> ReturnDate { get; set; }
+        public int NumberOfPeople { get; set; }
+        public string Note { get; set; }
     
         public virtual Tour Tour { get; set; }
         public virtual User User { get; set; }

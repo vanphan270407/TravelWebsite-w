@@ -1,0 +1,74 @@
+﻿@model IEnumerable<TravelWebsite.Models.HistoryItem>
+
+@{
+    ViewBag.Title = "Thanh toán nhiều đơn";
+    var keys = ViewBag.Keys as List<string>;
+    int skipped = (int)ViewBag.Skipped;
+
+}
+
+<h2 class="mt-4">Thanh toán các đơn đã chọn</h2>
+
+@if (skipped > 0)
+{
+    <div class="alert alert-warning">Có @skipped đơn đã thanh toán rồi nên được bỏ qua.</div>
+}
+
+<table class="table table-bordered w-75">
+    <thead class="table-dark">
+        <tr>
+            <th>Loại</th>
+            <th>Mã đơn</th>
+            <th>Số tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Type</td>
+                <td>@item.Id</td>
+                <td>@string.Format("{0:#,##0}", item.TotalAmount) đ</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="table-light">
+            <th colspan="2" class="text-end">Tổng cộng (@Model.Count() đơn)</th>
+            <th class="text-success">@string.Format("{0:#,##0}", ViewBag.Total) đ</th>
+        </tr>
+    </tfoot>
+</table>
+
+@using (Html.BeginForm("ConfirmMany", "Payment", FormMethod.Post))
+{
+    foreach (string key in keys)
+    {
+        <input type="hidden" name="orders" value="@key" />
+    }
+
+    <h5 class="mt-4">Chọn phương thức thanh toán</h5>
+
+    <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="method" id="m1" value="BANK" checked />
+        <label class="form-check-label" for="m1">Chuyển khoản ngân hàng</label>
+    </div>
+    <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="method" id="m2" value="WALLET" />
+        <label class="form-check-label" for="m2">Ví điện tử</label>
+    </div>
+    <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="method" id="m3" value="CARD" />
+        <label class="form-check-label" for="m3">Thẻ ATM / thẻ tín dụng</label>
+    </div>
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="radio" name="method" id="m4" value="CASH" />
+        <label class="form-check-label" for="m4">Tiền mặt </label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Xác nhận thanh toán tất cả</button>
+    <a href="@Url.Action("Index", "History")" class="btn btn-secondary">Quay lại lịch sử</a>
+}
+
+
+

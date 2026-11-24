@@ -1,0 +1,38 @@
+﻿@model TravelWebsite.Models.FlightBooking
+
+@{
+    ViewBag.Title = "Chi tiết đặt vé";
+}
+
+<h2 class="mt-4">Chi tiết đơn đặt vé #@Model.FlightBookingId</h2>
+
+<table class="table table-bordered w-75">
+    <tr><th style="width:200px">Tên hành khách</th><td>@Model.CustomerName</td></tr>
+    <tr><th>Số điện thoại</th><td>@Model.Phone</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+    <tr><th>Hãng bay</th><td>@Model.Flight.Airline</td></tr>
+    <tr><th>Chuyến bay</th><td>@Model.Flight.FlightNumber</td></tr>
+    <tr><th>Hành trình</th><td>@Model.Flight.DepartureCity → @Model.Flight.ArrivalCity</td></tr>
+    <tr><th>Ngày đi</th><td>@string.Format("{0:dd/MM/yyyy}", Model.TravelDate)</td></tr>
+    <tr><th>Giờ bay</th><td>@(Model.Flight.DepartureTime.ToString("hh\\:mm"))</td></tr>
+    <tr><th>Giờ đến</th><td>@(Model.Flight.ArrivalTime.ToString("hh\\:mm"))</td></tr>
+    <tr><th>Số vé</th><td>@Model.NumberOfTickets</td></tr>
+    <tr><th>Giá mỗi vé</th><td>@string.Format("{0:#,##0}", Model.Flight.Price) đ</td></tr>
+    <tr><th>Tổng tiền</th><td>@string.Format("{0:#,##0}", Model.TotalAmount) đ</td></tr>
+    <tr><th>Ngày đặt</th><td>@string.Format("{0:dd/MM/yyyy HH:mm}", Model.BookingDate)</td></tr>
+    <tr><th>Trạng thái</th><td>@Model.Status</td></tr>
+    <tr><th>Ghi chú</th><td>@Model.Note</td></tr>
+</table>
+
+@if (Model.Status == "Pending")
+{
+    using (Html.BeginForm("Pay", "Payment", FormMethod.Post, new { @class = "mb-3" }))
+    {
+        <input type="hidden" name="orderType" value="Flight" />
+        <input type="hidden" name="orderId" value="@Model.FlightBookingId" />
+        <button type="submit" class="btn btn-success">Thanh toán</button>
+    }
+}
+
+<a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại danh sách</a>
+

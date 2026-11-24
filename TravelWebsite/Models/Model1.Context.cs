@@ -32,5 +32,13 @@ namespace TravelWebsite.Models
         public virtual DbSet<Review> Reviews { get; set; }
         public virtual DbSet<Tour> Tours { get; set; }
         public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<Hotel> Hotels { get; set; }
+        public virtual DbSet<PaymentTransaction> PaymentTransactions { get; set; }
+        public virtual DbSet<HotelBooking> HotelBookings { get; set; }
+        public virtual DbSet<BusBooking> BusBookings { get; set; }
+        public virtual DbSet<BusTrip> BusTrips { get; set; }
+        public virtual DbSet<Flight> Flights { get; set; }
+        public virtual DbSet<FlightBooking> FlightBookings { get; set; }
+        public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
     }
 }

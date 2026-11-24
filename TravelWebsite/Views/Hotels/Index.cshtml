@@ -1,0 +1,29 @@
+﻿@model IEnumerable<TravelWebsite.Models.Hotel>
+
+@{
+    ViewBag.Title = "Khách sạn";
+}
+
+<h2 class="mt-4 mb-3">Khách sạn</h2>
+
+<div class="row">
+    @foreach (var h in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@h.HotelName</h5>
+                    <p class="text-warning mb-1">@(new string('★', h.Stars))</p>
+                    <p class="text-muted mb-2">@h.City - @h.Address</p>
+                    <p>@h.Description</p>
+                    <p class="fw-bold mb-0">@string.Format("{0:#,##0}", h.PricePerNight) đ / đêm</p>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                    <a href="@Url.Action("Create", "HotelBookings", new { hotelId = h.HotelId })" class="btn btn-primary">Đặt phòng</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

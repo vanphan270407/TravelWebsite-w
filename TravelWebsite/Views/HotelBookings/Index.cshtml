@@ -1,0 +1,55 @@
+﻿@model IEnumerable<TravelWebsite.Models.HotelBooking>
+
+@{
+    ViewBag.Title = "Danh sách đặt khách sạn";
+}
+
+<h2 class="mt-4">Danh sách đặt khách sạn</h2>
+
+<a href="@Url.Action("Create")" class="btn btn-primary mb-3">Đặt phòng mới</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Tên khách hàng</th>
+            <th>Số điện thoại</th>
+            <th>Email</th>
+            <th>Khách sạn</th>
+            <th>Nhận phòng</th>
+            <th>Trả phòng</th>
+            <th>Số phòng</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HotelBookingId</td>
+                <td>@item.CustomerName</td>
+                <td>@item.Phone</td>
+                <td>@item.Email</td>
+                <td>@item.Hotel.HotelName</td>
+                <td>@string.Format("{0:dd/MM/yyyy}", item.CheckInDate)</td>
+                <td>@string.Format("{0:dd/MM/yyyy}", item.CheckOutDate)</td>
+                <td>@item.NumberOfRooms</td>
+                <td>@string.Format("{0:dd/MM/yyyy}", item.BookingDate)</td>
+                <td>@string.Format("{0:#,##0}", item.TotalAmount) đ</td>
+                <td>@item.Status</td>
+                <td>
+                    @Html.ActionLink("Xem", "Details", new { id = item.HotelBookingId }, new { @class = "btn btn-sm btn-outline-primary" })
+                    @using (Html.BeginForm("Delete", "HotelBookings", new { id = item.HotelBookingId }, FormMethod.Post, new { @class = "d-inline" }))
+                    {
+                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hủy phòng này?');">Hủy</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
