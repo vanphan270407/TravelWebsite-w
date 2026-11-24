@@ -1,6 +1,8 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="~/Content/style.css" rel="stylesheet" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title - My ASP.NET Application</title>
@@ -8,22 +10,91 @@
     @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom box-shadow mb-3" style="background-color: #1a7f83 !important;">
         <div class="container">
-            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+            <!-- Logo / Tên Web -->
+            <a class="navbar-brand fw-bold" href="@Url.Action("Index", "Home")">
+                Travel Website
+            </a>
+
+            <!-- Nút hamburger cho mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <!-- Menu bên trái -->
                 <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="@Url.Action("Index", "Home")">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#">Tour trọn gói</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#">Khách sạn</a>
+                    </li>
                 </ul>
+
+                <!-- Phần User bên phải -->
+                <div class="d-flex align-items-center">
+                    @if (Session["UserName"] != null)
+                    {
+                        // Lấy tên và tạo chữ viết tắt cho Avatar
+                        string fullName = Session["UserName"].ToString();
+                        string[] nameParts = fullName.Trim().Split(' ');
+                        string avatarText = "";
+                        if (nameParts.Length >= 2)
+                        {
+                            avatarText = nameParts[0][0].ToString() + nameParts[nameParts.Length - 1][0].ToString();
+                        }
+                        else if (nameParts.Length == 1 && nameParts[0].Length > 0)
+                        {
+                            avatarText = nameParts[0][0].ToString();
+                        }
+                        <!-- BẮT ĐẦU PHẦN DROPDOWN CỦA BOOTSTRAP 5 -->
+                        <div class="dropdown">
+                            <!-- Nút bấm để mở menu (chính là phần Tên + Avatar) -->
+                            <div class="user-profile d-flex align-items-center gap-2 dropdown-toggle"
+                                 data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                                <span class="user-name fw-semibold text-dark">@fullName</span>
+                                <div class="user-avatar text-uppercase">@avatarText</div>
+                            </div>
+
+                            <!-- Nội dung menu xổ xuống -->
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                                <li>
+                                    <a class="dropdown-item" href="@Url.Action("ThongTinCaNhan", "Auth")">
+                                        <i class="fas fa-user-circle me-2 text-primary"></i> Thông tin cá nhân
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="fas fa-suitcase-rolling me-2 text-primary"></i> Lịch sử đặt tour
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="@Url.Action("Logout", "Auth")">
+                                        <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- KẾT THÚC PHẦN DROPDOWN -->
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Auth")" class="btn btn-outline-light rounded-pill px-4">
+                            <i class="fas fa-user"></i> Đăng nhập
+                        </a>
+                    }
+                </div>
             </div>
         </div>
     </nav>
+    
     <div class="container body-content">
         @RenderBody()
         <hr />
