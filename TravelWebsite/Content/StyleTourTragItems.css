@@ -1,5 +1,6 @@
 ﻿body {
-    margin:0;
+    gap:10px;
+    
 }
 .banner {
     background-image: url(Images/cdhoian5-17581621538711341831070.jpeg);
@@ -11,6 +12,7 @@
     justify-content: center;
     align-items: center;
     position: relative;
+    margin-bottom: 30px;
 }
 .breadcrumb {
     position: absolute;
@@ -45,29 +47,5 @@
         letter-spacing: 2px;
         text-transform: uppercase;
         color:#ffd800;
-    }
-#Tour_Contain {
-    margin: 0 auto;
-}
-#ND_1 {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-    #ND_1 button {
-        background-color: rgba(0, 0, 0, 1); /* Nền màu đen trong suốt (0.6 là độ mờ) */
-        color: #ffffff; /* Chữ màu trắng */
-        border-color:goldenrod;
-        padding: 8px 16px; /* Tạo độ thoáng cho nút */
-        border-radius: 15px; 
-        cursor: pointer; /* Đổi con trỏ chuột thành hình bàn tay */
-        transition: background-color 0.3s;
-        margin-right:20px;
-        margin-top:20px;
-    }
-    #ND_1 span {
-        margin-left: 20px;
-        margin-top: 20px;
     }
 

@@ -9,7 +9,7 @@
     margin-bottom: 16px;
     font-size: 14px;
     font-weight: 600;
-    color: #ffffff !important;
+    color: #ffffff;
     text-decoration: none;
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.35);
@@ -134,9 +134,7 @@
     }
 
 
-/* ================================
-   4. CỘT PHẢI - THÔNG TIN TOUR
-================================ */
+/* 4. CỘT PHẢI - THÔNG TIN TOUR*/
 
 .tour-hero-content {
     width: 45%;
@@ -162,7 +160,7 @@
 /* Tên tour */
 
 .tour-title {
-    color: #034722;
+    color: #ff8b0e;
     font-size: 32px;
     font-weight: bold;
     margin: 0 0 20px;
@@ -204,9 +202,7 @@
 }
 
 
-/* ================================
-   5. NÚT ĐẶT TOUR
-================================ */
+/* 5. NÚT ĐẶT TOUR */
 
 .btn-book-now {
     display: inline-block;
@@ -227,60 +223,6 @@
     }
 
 
-/* ================================
-   6. RESPONSIVE - MÁY TÍNH BẢNG
-================================ */
-
-@media (max-width: 900px) {
-
-    .Detail_contain {
-        gap: 20px;
-    }
-
-    .tour-main-image {
-        height: 320px;
-    }
-
-    .tour-title {
-        font-size: 26px;
-    }
-}
 
 
-/* ================================
-   7. RESPONSIVE - ĐIỆN THOẠI
-================================ */
-
-@media (max-width: 650px) {
-
-    .tour-hero-wrapper {
-        width: 95%;
-        padding: 15px;
-        margin: 20px auto;
-    }
-
-    .Detail_contain {
-        flex-direction: column;
-    }
-
-    .Image_details {
-        width: 100%;
-    }
-
-    .tour-hero-content {
-        width: 100%;
-    }
-
-    .tour-main-image {
-        height: 260px;
-    }
-
-    .tour-title {
-        font-size: 24px;
-    }
-
-    .tour-price {
-        font-size: 19px;
-    }
-}
 
