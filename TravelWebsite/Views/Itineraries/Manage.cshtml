@@ -1,0 +1,94 @@
+﻿@model TravelWebsite.Models.TourItinerary
+
+@{
+    ViewBag.Title = "Lịch trình tour";
+    var tour = (TravelWebsite.Models.Tour)ViewBag.Tour;
+    var items = ViewBag.Items as List<TravelWebsite.Models.TourItinerary>
+                ?? new List<TravelWebsite.Models.TourItinerary>();
+}
+
+<link rel="stylesheet" href="~/Content/Categories.css?v=5" />
+<link rel="stylesheet" href="~/Content/Itinerary.css?v=1" />
+
+<div class="cat-head">
+    <div>
+        <h2>LỊCH TRÌNH TOUR</h2>
+        <div class="cat-sub">@tour.TourName</div>
+    </div>
+    @Html.ActionLink("← Quay lại danh sách tour", "Index", null, new { @class = "cat-btn cat-btn-outline" })
+</div>
+
+<div class="it-grid">
+
+    <!-- Bên trái: thêm ngày mới -->
+    <div class="cat-box cat-pad">
+        @using (Html.BeginForm("Manage", "Itineraries", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.TourId)
+
+            <label class="cat-label">THÊM NGÀY MỚI</label>
+
+            <div class="it-two it-field">
+                <div>
+                    <label class="cat-label">NGÀY</label>
+                    @Html.TextBoxFor(m => m.DayNumber, new { @class = "form-control", type = "number", min = "1" })
+                </div>
+                <div>
+                    <label class="cat-label">TIÊU ĐỀ</label>
+                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Ví dụ: Nha Trang - Hòn Lao", autocomplete = "off" })
+                </div>
+            </div>
+            @Html.ValidationMessageFor(m => m.DayNumber, "", new { @class = "it-err" })
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "it-err" })
+
+            <label class="cat-label" style="margin-top:14px">BỮA ĂN</label>
+            <div class="it-meals">
+                <label><input type="checkbox" name="sang" value="true" @(Request["sang"] == "true" ? "checked" : "") /> Sáng</label>
+                <label><input type="checkbox" name="trua" value="true" @(Request["trua"] == "true" ? "checked" : "") /> Trưa</label>
+                <label><input type="checkbox" name="toi" value="true" @(Request["toi"] == "true" ? "checked" : "") /> Tối</label>
+            </div>
+
+            <label class="cat-label">NỘI DUNG CHI TIẾT (KHÔNG BẮT BUỘC)</label>
+            @Html.TextAreaFor(m => m.Description, 3, 20, new { @class = "form-control", placeholder = "Mô tả hoạt động trong ngày..." })
+
+            <div style="margin-top:18px; padding-top:16px; border-top:1px solid #eee">
+                <button type="submit" class="cat-btn cat-btn-save">Thêm ngày</button>
+            </div>
+        }
+    </div>
+
+    <!-- Bên phải: các ngày đã có -->
+    <div class="cat-box cat-pad">
+        <label class="cat-label">@(items.Count == 0 ? "CHƯA CÓ NGÀY NÀO" : "ĐÃ CÓ " + items.Count + " NGÀY")</label>
+
+        @if (items.Count == 0)
+        {
+            <div class="it-empty">Chưa có lịch trình cụ thể cho tour này.</div>
+        }
+
+        @foreach (var item in items)
+        {
+            <div class="it-row">
+                <span class="it-day">Ngày @item.DayNumber</span>
+                <div class="it-main">
+                    <div>@item.Title</div>
+                    @if (!string.IsNullOrEmpty(item.Meals))
+                    {
+                        <div class="it-sub">@item.Meals</div>
+                    }
+                </div>
+                <div class="it-btns">
+                    @Html.ActionLink("Sửa", "Edit", new { id = item.ItineraryId }, new { @class = "cat-btn cat-btn-edit" })
+                    @using (Html.BeginForm("Delete", "Itineraries", new { id = item.ItineraryId }, FormMethod.Post,
+                        new { @class = "it-inline", onsubmit = "return confirm('Xóa ngày này khỏi lịch trình?');" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="cat-btn cat-btn-del">Xóa</button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
