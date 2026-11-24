@@ -1,0 +1,58 @@
+﻿@model IEnumerable<TravelWebsite.Models.Category>
+
+@{
+    ViewBag.Title = "Danh sách danh mục";
+}
+
+<link rel="stylesheet" href="~/Content/Categories.css?v=6" />
+
+<div class="cat-center">
+    <div class="cat-center-inner cat-full">
+
+        <div class="cat-head">
+            <div>
+                <h2>QUẢN LÝ DANH MỤC</h2>
+                <div class="cat-sub">@Model.Count() danh mục</div>
+            </div>
+            <div>
+                @Html.ActionLink("← Dashboard", "Index", "Admin", null, new { @class = "cat-btn cat-btn-outline" })
+                @Html.ActionLink("+ Thêm danh mục", "Create", null, new { @class = "cat-btn cat-btn-add" })
+            </div>
+        </div>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="cat-error">@TempData["Error"]</div>
+        }
+
+        <div class="cat-box">
+            <table class="cat-table">
+                <tr>
+                    <th>MÃ</th>
+                    <th>TÊN DANH MỤC</th>
+                    <th>MIỀN</th>
+                    <th class="cat-right">THAO TÁC</th>
+                </tr>
+               @foreach (var item in Model)
+                {
+                    string region = "Khác";
+                    string css = "cat-other";
+                    if (item.Name.StartsWith("Miền Bắc")) { region = "Bắc"; css = "cat-bac"; }
+                    else if (item.Name.StartsWith("Miền Trung")) { region = "Trung"; css = "cat-trung"; }
+                    else if (item.Name.StartsWith("Miền Nam")) { region = "Nam"; css = "cat-nam"; }
+
+                    <tr>
+                        <td>@item.CategoryId</td>
+                        <td>@item.Name</td>
+                        <td><span class="cat-tag @css">@region</span></td>
+                        <td class="cat-right">
+                            @Html.ActionLink("Sửa", "Edit", new { id = item.CategoryId }, new { @class = "cat-btn cat-btn-edit" })
+                            @Html.ActionLink("Xóa", "Delete", new { id = item.CategoryId }, new { @class = "cat-btn cat-btn-del" })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+    </div>
+</div>

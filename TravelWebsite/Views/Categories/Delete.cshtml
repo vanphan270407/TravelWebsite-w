@@ -1,0 +1,70 @@
+﻿@model TravelWebsite.Models.Category
+
+@{
+    ViewBag.Title = "Xóa danh mục";
+    int tours = ViewBag.TourCount ?? 0;
+    int bookings = ViewBag.BookingCount ?? 0;
+
+    string region = "Khác";
+    string css = "cat-other";
+    if (Model.Name.StartsWith("Miền Bắc")) { region = "Bắc"; css = "cat-bac"; }
+    else if (Model.Name.StartsWith("Miền Trung")) { region = "Trung"; css = "cat-trung"; }
+    else if (Model.Name.StartsWith("Miền Nam")) { region = "Nam"; css = "cat-nam"; }
+}
+
+<link rel="stylesheet" href="~/Content/Categories.css?v=6" />
+
+<div class="cat-center">
+    <div class="cat-center-inner">
+
+        <div class="cat-head">
+            <div>
+                <h2>XÓA DANH MỤC</h2>
+                <div class="cat-sub">Hành động này không thể hoàn tác</div>
+            </div>
+            @Html.ActionLink("← Quay lại danh sách", "Index", null, new { @class = "cat-btn cat-btn-outline" })
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="cat-create-grid">
+
+                <div class="cat-box cat-pad cat-col">
+                    <div class="cat-ask">Bạn có chắc muốn xóa danh mục này?</div>
+
+                    <div class="cat-del-box">
+                        <span>@Model.Name</span>
+                        <span class="cat-tag @css">@region</span>
+                    </div>
+
+                    <div class="cat-actions">
+                       @if (tours == 0)
+                        {
+                            <button type="submit" class="cat-btn cat-btn-danger">Xóa danh mục</button>
+                        }
+                        @Html.ActionLink("Quay lại", "Index", null, new { @class = "cat-btn cat-btn-back" })
+                    </div>
+                </div>
+
+                <div class="cat-box cat-pad">
+                    <label class="cat-label">DANH MỤC NÀY ĐANG CÓ</label>
+                    <div class="cat-info-row"><span>Tour</span><b>@tours</b></div>
+                    <div class="cat-info-row"><span>Đơn đặt tour</span><b>@bookings</b></div>
+
+                   @if (tours > 0)
+                    {
+                        <div class="cat-hint">Cần xóa hoặc chuyển các tour sang danh mục khác trước thì mới xóa được.</div>
+                    }
+                    else
+                    {
+                        <div class="cat-hint">Danh mục chưa có tour nào, có thể xóa an toàn.</div>
+                    }
+                </div>
+
+            </div>
+         }
+
+    </div>
+</div>
