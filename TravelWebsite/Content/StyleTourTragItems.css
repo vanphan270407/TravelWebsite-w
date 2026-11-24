@@ -20,6 +20,9 @@
     text-decoration: none;
     font-weight: bold;
     z-index: 2;
+    background-color: rgba(0, 0, 0, 0.55);
+    padding: 8px 16px;
+    border-radius: 8px;
 }
 .breadcrumb a{
     color:aliceblue;
@@ -31,7 +34,18 @@
     background-color: rgba(0, 0, 0, 0.5);
     height:300px;
     color:aliceblue;
+    justify-content:center;
+    align-content:center;
+    text-align:center;
 }
+    .ND_banner h2 {
+        margin: 0;
+        font-size: 50px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color:#ffd800;
+    }
 #Tour_Contain {
     margin: 0 auto;
 }

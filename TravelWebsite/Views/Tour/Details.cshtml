@@ -1,0 +1,77 @@
+﻿@model TravelWebsite.Models.Tour
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout_Details.cshtml";
+    var List_Img = new List<TravelWebsite.Models.TourImage>();
+
+    // Nếu Tour có danh sách ảnh thì lấy toàn bộ ảnh
+    if (Model.TourImages != null)
+    {
+        List_Img = Model.TourImages.ToList();
+    }
+    // Mặc định chưa có ảnh lớn
+    string mainImage = "";
+
+    // Nếu danh sách có ảnh thì lấy ảnh đầu tiên
+    if (List_Img.Count > 0)
+    {
+        mainImage = List_Img[0].ImagePath;
+    }
+
+}
+<link href="~/Content/Style_Details.css" rel="stylesheet" />
+
+<div id="heroWrapper" class="tour-hero-wrapper" style="--bg-image: url('@Url.Content(mainImage)');">
+    <a href="javascript:void(0);" onclick="goBack()" class="btn-back-tour"> Quay lại</a>
+    <div class="Detail_contain">
+        <!-- Cột trái: Ảnh lớn + Hàng ảnh nhỏ bên dưới -->
+        <div class="Image_details">
+            @if (List_Img.Count > 0)
+            {
+                <!-- [ĐÃ THAY ĐỔI 3] Ảnh lớn -->
+                <div class="tour-main-image">
+                    <img id="mainTourImg"
+                         src="@Url.Content(mainImage)"
+                         alt="@Model.TourName"
+                         onclick="changeTourImage(this)" />
+                </div>
+
+                <!-- [ĐÃ THAY ĐỔI 4] Danh sách tối đa 5 ảnh nhỏ -->
+                <div class="tour-thumbnails">
+
+                    @foreach (var anh in List_Img.Take(5))
+                    {
+                        <img src="@Url.Content(anh.ImagePath)"
+                             class="thumb-item"
+                             onclick="changeTourImage(this)"
+                             alt="@Model.TourName" />
+                    }
+
+                </div>
+            }
+            else
+            {
+                <p>Tour chưa có hình ảnh.</p>
+            }
+        </div>
+        <!--Cột phải: Nội dung-->
+        <div class="tour-hero-content">
+            <span class="tour-badge">Khám phá điểm đến</span>
+            <h1 class="tour-title">@Model.TourName</h1>
+
+            <div class="tour-meta">
+                <p><strong>Thời gian:</strong> @Model.DurationDays Ngày @Model.DurationNights Đêm</p>
+                <p><strong>Giá trọn gói:</strong> <span class="tour-price">@string.Format("{0:N0} VNĐ", Model.Price)</span></p>
+            </div>
+
+            <p class="tour-short-desc">@Model.Description</p>
+            <!--Nút đặt tour: chuyển tới trang đặt tour-->
+            <a href="#booking-section" class="btn-book-now">Đặt Tour Ngay</a>
+        </div>
+    </div>
+</div>
+<!--Script ở cuối -->
+<script src="~/Scripts/Script_Details.js"></script>
+<script src="~/Scripts/Script_Back.js"></script>
+

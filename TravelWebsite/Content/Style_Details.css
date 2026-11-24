@@ -1,0 +1,286 @@
+﻿body {
+}
+
+/*Nút quay về back*/
+.btn-back-tour {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff !important;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    backdrop-filter: blur(6px);
+    width: fit-content;
+}
+    .btn-back-tour:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: #ffffff;
+        transform: translateX(-4px); /* Hiệu ứng lùi nhẹ sang trái khi hover */
+    }
+/*. TỔNG THỂ TRANG DETAILS*/
+.tour-hero-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 95%;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    background-color: #1e293b; /* Màu nền dự phòng tối */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+    .tour-hero-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--bg-image);
+        background-size: cover;
+        background-position: center;
+        filter: blur(8px);
+        transform: scale(1.05);
+        opacity: 0.5;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+
+/*  2. KHUNG CHỨA 2 CỘT */
+
+.Detail_contain {
+    position: relative;
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+    /* Hiệu ứng khung kính viền mảnh giống hình mẫu */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+
+/*
+ 3. CỘT TRÁI - HÌNH ẢNH */
+
+.Image_details {
+    width: 55%;
+    min-width: 0;
+}
+
+
+/* Ảnh lớn */
+
+.tour-main-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+    .tour-main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+
+/* Hàng ảnh nhỏ */
+
+.tour-thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+
+/* Từng ảnh nhỏ */
+
+.thumb-item {
+    width: 100px;
+    height: 75px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0.7;
+    border: 2px solid transparent;
+    transition: 0.25s;
+}
+
+
+    /* Khi rê chuột vào ảnh */
+
+    .thumb-item:hover {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+
+
+    /* Ảnh đang được chọn */
+
+    .thumb-item.active {
+        opacity: 1;
+        border: 2px solid #034722;
+    }
+
+
+/* ================================
+   4. CỘT PHẢI - THÔNG TIN TOUR
+================================ */
+
+.tour-hero-content {
+    width: 45%;
+    padding: 10px 5px;
+    box-sizing: border-box;
+}
+
+
+/* Nhãn khám phá */
+
+.tour-badge {
+    display: inline-block;
+    background-color: #034722;
+    color: #f7eac9;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+/* Tên tour */
+
+.tour-title {
+    color: #034722;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 0 20px;
+}
+
+
+/* Thông tin thời gian và giá */
+
+.tour-meta {
+    border-top: 1px solid #c9bda0;
+    border-bottom: 1px solid #c9bda0;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+    .tour-meta p {
+        margin: 10px 0;
+        color: white;
+        font-size: 16px;
+    }
+
+
+/* Giá tour */
+
+.tour-price {
+    color: #f4ca00;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/* Mô tả tour */
+
+.tour-short-desc {
+    color: white;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* ================================
+   5. NÚT ĐẶT TOUR
+================================ */
+
+.btn-book-now {
+    display: inline-block;
+    background-color: #034722;
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+    .btn-book-now:hover {
+        background-color: #056b35;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+
+/* ================================
+   6. RESPONSIVE - MÁY TÍNH BẢNG
+================================ */
+
+@media (max-width: 900px) {
+
+    .Detail_contain {
+        gap: 20px;
+    }
+
+    .tour-main-image {
+        height: 320px;
+    }
+
+    .tour-title {
+        font-size: 26px;
+    }
+}
+
+
+/* ================================
+   7. RESPONSIVE - ĐIỆN THOẠI
+================================ */
+
+@media (max-width: 650px) {
+
+    .tour-hero-wrapper {
+        width: 95%;
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .Detail_contain {
+        flex-direction: column;
+    }
+
+    .Image_details {
+        width: 100%;
+    }
+
+    .tour-hero-content {
+        width: 100%;
+    }
+
+    .tour-main-image {
+        height: 260px;
+    }
+
+    .tour-title {
+        font-size: 24px;
+    }
+
+    .tour-price {
+        font-size: 19px;
+    }
+}
+

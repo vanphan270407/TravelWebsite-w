@@ -2,26 +2,150 @@
 
 @{
     Layout = "~/Views/Shared/tour_TrangItems.cshtml";
+    var currentRegion = ViewBag.Region ?? Request.QueryString["region"];
+    var selectedDiemDen = Request.QueryString["diemDen"];
+    Func<int, string> GetPageUrl = (pageNumber) =>
+    {
+        var query = System.Web.HttpUtility.ParseQueryString(Request.QueryString.ToString());
+        query["page"] = pageNumber.ToString();
+        return Url.Action("Region") + "?" + query.ToString();
+    };
 }
+
 <!--Gắn link css-->
-<link href="~/Content/StyleRegion.css" rel="stylesheet"/>
+<link href="~/Content/StyleRegion.css" rel="stylesheet" />
 <div class="ND_Region">
-    <div class="Loc_tour"></div>
-    <div class="MAIN_Mien" >
+    <div class="Loc_tour">
+        <form action="@Url.Action("Region", "Tour")" method="get">
+            <!-- Giữ lại miền đang xem -->
+            <input type="hidden" name="region" value="@currentRegion" />
+
+            <!-- Tiêu đề -->
+            <div class="Filter_Header">
+                <h3>Bộ lọc</h3>
+                <a href="@Url.Action("Region", "Tour", new { region = currentRegion })" class="btn-reset"> Đặt lại </a>
+            </div>
+            <!-- LỌC THEO TÊN TOUR -->
+            <div class="Filter_Group">
+                <label>Tên tour:</label>
+
+                <input type="text"
+                       name="tuKhoa"
+                       placeholder="Nhập tên tour cần tìm..."
+                       value="@Request.QueryString["tuKhoa"]" />
+            </div>
+            <!-- Điểm đến -->
+            <div class="Filter_Destination">
+                <input type="hidden" name="region" value="@ViewBag.Region" />
+                <select name="diemDen">
+                    <option value="">Tất cả điểm đến</option>
+                    @if (currentRegion == "MienBac")
+                    {
+                        <option value="1" @(selectedDiemDen == "1" ? "selected" : "")>Núi</option>
+                        <option value="2" @(selectedDiemDen == "2" ? "selected" : "")>Biển</option>
+                        <option value="3" @(selectedDiemDen == "3" ? "selected" : "")>Đồng bằng</option>
+                    }
+                    else if (currentRegion == "MienTrung")
+                    {
+                        <option value="4" @(selectedDiemDen == "4" ? "selected" : "")>Núi</option>
+                        <option value="5" @(selectedDiemDen == "5" ? "selected" : "")>Biển</option>
+                        <option value="6" @(selectedDiemDen == "6" ? "selected" : "")>Đồng bằng</option>
+                    }
+                    else if (currentRegion == "MienNam")
+                    {
+                        <option value="7" @(selectedDiemDen == "7" ? "selected" : "")>Núi</option>
+                        <option value="8" @(selectedDiemDen == "8" ? "selected" : "")>Biển</option>
+                        <option value="9" @(selectedDiemDen == "9" ? "selected" : "")>Đồng bằng</option>
+                    }
+                </select>
+            </div>
+            <!--Lọc theo ngày-->
+            <div class="Filter_Days">
+                <label>Số ngày đi:</label>
+                <input type="number" name="soNgay" value="@Request["soNgay"]" min="1" placeholder="VD: 3" class="form-control" />
+            </div>
+            <!-- Lọc theo giá -->
+            <div class="Filter_Group">
+                <label>Khoảng giá:</label>
+
+                <input type="number"
+                       name="minPrice"
+                       placeholder="Giá thấp nhất"
+                       min="0"
+                       value="@Request.QueryString["minPrice"]" />
+
+                <input type="number"
+                       name="maxPrice"
+                       placeholder="Giá cao nhất"
+                       min="0"
+                       value="@Request.QueryString["maxPrice"]" />
+            </div>
+
+            <button type="submit" class="btn-search">Tìm kiếm</button>
+
+        </form>
+
+    </div>
+    <div class="MAIN_Mien">
 
         <div class="Tour_noibat_mien">
-            @foreach (var tour in Model)
+            @if (Model != null && Model.Any())
             {
+                foreach (var tour in Model)
+                {
+                    var anhDaiDien = tour.TourImages?.FirstOrDefault();
+                    <div class="TOUR-NB">
+                        @if (anhDaiDien != null)
+                        {
+                            <img src="@Url.Content(anhDaiDien.ImagePath)"
+                                 alt="@tour.TourName" />
+                        }
 
-                <div class="TOUR-NB">
-                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
                     <div class="ndung_tour">
-                        <p>@tour.TourName</p>
-                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                        <h3>@tour.TourName</h3>
+                        <p><strong>Thời gian:</strong> @tour.DurationDays Ngày @tour.DurationNights Đêm</p>
+                        <p><strong>Giá:</strong> @string.Format("{0:N0}", tour.Price)</p>
+                        <!-- NÚT XEM CHI TIẾT -->
+                        <div class="btn_xemDetails">
+                            <a href="@Url.Action("Details", "Tour", new { id = tour.TourId })">
+                                Xem chi tiết
+                            </a>
+                        </div>
                     </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="No_Tour">
+                    <p>Không tìm thấy tour phù hợp!</p>
                 </div>
             }
+
         </div>
+        <!-- PHÂN TRANG  -->
+        @if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
+        {
+            int currentPage = ViewBag.CurrentPage;
+            int totalPages = ViewBag.TotalPages;
+
+            <div class="pagination-container">
+                @if (currentPage > 1)
+                {
+                    <a href="@GetPageUrl(currentPage - 1)" class="page-btn">&laquo; Trước</a>
+                }
+
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <a href="@GetPageUrl(i)" class="page-btn @(i == currentPage ? "active" : "")">@i</a>
+                }
+
+                @if (currentPage < totalPages)
+                {
+                    <a href="@GetPageUrl(currentPage + 1)" class="page-btn">Sau &raquo;</a>
+                }
+            </div>
+        }
 
     </div>
 </div>

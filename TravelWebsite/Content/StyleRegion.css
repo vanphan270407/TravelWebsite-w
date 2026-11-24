@@ -3,23 +3,110 @@
 }
 .ND_Region {
     display: flex;
-    gap:20px;
-    width:90%;
+    gap: 20px;
+    width: 90%;
+    margin: 0 auto;
+    
 }
 .Loc_tour {
     width: 25%;
-    background-color: #ff0000;
+    background-color: #f7eac9; /* Đổi sang tông vàng kem đồng bộ web */
+    border: 1px solid #e2d1a8;
     border-radius: 16px;
+    padding: 24px 20px;
+    box-sizing: border-box;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    color: #034722;
+}
+
+    /* Tiêu đề "Bộ lọc" */
+    .Loc_tour h3,
+    .Loc_tour h4 {
+        margin: 0 0 16px 0;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #034722;
+        font-size: 20px;
+        font-weight: bold;
+        color: #034722;
+        text-transform: uppercase;
+    }
+
+    /* Các form bên trong bộ lọc xếp dọc gọn gàng */
+    .Loc_tour form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding-bottom: 16px;
+        border-bottom: 1px dashed #c9bda0;
+    }
+    /* Nhãn chữ (Từ ngày, Đến ngày, Khoảng giá...) */
+    .Loc_tour label,
+    .Loc_tour p,
+    .Loc_tour span {
+        font-size: 14px;
+        font-weight: 600;
+        color: #034722;
+        margin: 2px 0;
+    }
+    .Loc_tour input[type="date"],
+    .Loc_tour input[type="number"],
+    .Loc_tour input[type="text"],
+    .Loc_tour select {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid #c9bda0;
+        border-radius: 8px;
+        background-color: #ffffff;
+        font-size: 14px;
+        color: #333;
+        box-sizing: border-box;
+        outline: none;
+    }
+.btn-reset {
+    padding: 5px 14px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1b4332;
+    background-color: rgba(27, 67, 50, 0.08);
+    border: 1px solid #1b4332;
+    border-radius: 6px;
+    text-decoration: none; /* Bỏ gạch chân mặc định */
 }
 .MAIN_Mien {
     width: 75%;
+    min-height: 650px;
 }
 .Tour_noibat_mien {
-    display:flex;
-    flex-wrap:wrap;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    padding: 30px 20px; /* Tạo khoảng trống trên/dưới 30px, trái/phải 20px so với viền khung vàng */
     background-color: #fefcdf;
     border-radius: 16px;
     overflow: hidden;
+    gap: 30px;
+    min-height: 550px;
+}
+/*Phân trang*/
+.pagination-container {
+    display: flex;
+    justify-content: center; /* Căn giữa thanh phân trang */
+    gap: 8px; /* Khoảng cách giữa các nút */
+    margin-top: 25px;
+}
+
+/* Từng nút số trang */
+.page-btn {
+    padding: 8px 14px;
+    background-color: #f7eac9;
+    color: #034722;
+    border: 1px solid #034722;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
 

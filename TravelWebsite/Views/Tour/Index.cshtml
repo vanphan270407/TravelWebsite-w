@@ -19,15 +19,25 @@
         </div>
 
         <div class="Tour_noibat">
-            @foreach (var tour in ViewBag.MienBac)
+            @foreach (var tour in (IEnumerable<TravelWebsite.Models.Tour>)ViewBag.MienBac)
             {
-
+                var anhDaiDien = tour.TourImages?.FirstOrDefault();
                 <div class="TOUR-NB">
-                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
-                    <div class="ndung_tour">
-                        <p>@tour.TourName</p>
-                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                    @if (anhDaiDien != null)
+                    {
+                        <img src="@Url.Content(anhDaiDien.ImagePath)" alt="@tour.TourName" />
+                    }
+                <div class="ndung_tour">
+                    <h3>@tour.TourName</h3>
+                    <p><strong>Thời gian:</strong> @tour.DurationDays Ngày @tour.DurationNights Đêm</p>
+                    <p><strong>Giá:</strong> @string.Format("{0:N0}", tour.Price)</p>
+                    <!-- NÚT XEM CHI TIẾT -->
+                    <div class="btn_xemDetails">
+                        <a href="@Url.Action("Details", "Tour", new { id = tour.TourId })">
+                            Xem chi tiết
+                        </a>
                     </div>
+                </div>
                 </div>
             }
         </div>
@@ -39,21 +49,31 @@
             @Html.ActionLink("Xem Thêm -->",
            "Region",
            "Tour",
-           new { region = "MienNam" },
+           new { region = "MienTrung" },
            new { @class = "btn-xemthem" }
            )
         </div>
         <div class="Tour_noibat">
             <!--Các Tour Miền Trung ở trang 3 miền-->
-            @foreach (var tour in ViewBag.MienTrung)
+            @foreach (var tour in (IEnumerable<TravelWebsite.Models.Tour>)ViewBag.MienTrung)
             {
-
+                var anhDaiDien = tour.TourImages?.FirstOrDefault();
                 <div class="TOUR-NB">
-                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
-                    <div class="ndung_tour">
-                        <p>@tour.TourName</p>
-                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                    @if (anhDaiDien != null)
+                    {
+                        <img src="@Url.Content(anhDaiDien.ImagePath)" alt="@tour.TourName" />
+                    }
+                <div class="ndung_tour">
+                    <h3>@tour.TourName</h3>
+                    <p><strong>Thời gian:</strong> @tour.DurationDays Ngày @tour.DurationNights Đêm</p>
+                    <p><strong>Giá:</strong> @string.Format("{0:N0}", tour.Price)</p>
+                    <!-- NÚT XEM CHI TIẾT -->
+                    <div class="btn_xemDetails">
+                        <a href="@Url.Action("Details", "Tour", new { id = tour.TourId })">
+                            Xem chi tiết
+                        </a>
                     </div>
+                </div>
                 </div>
             }
         </div>
@@ -70,16 +90,26 @@
             )
         </div>
         <div class="Tour_noibat">
-            <!--Các Tour Miền Trung ở trang 3 miền-->
-            @foreach (var tour in ViewBag.MienNam)
+            <!--Các Tour Miền Nam ở trang 3 miền-->
+            @foreach (var tour in (IEnumerable<TravelWebsite.Models.Tour>)ViewBag.MienNam)
             {
-
+                var anhDaiDien = tour.TourImages?.FirstOrDefault();
                 <div class="TOUR-NB">
-                    <img src="@tour.ImageUrl" alt="@tour.TourName" />
-                    <div class="ndung_tour">
-                        <p>@tour.TourName</p>
-                        <p>Giá: @string.Format("{0:N0}", tour.Price)</p>
+                    @if (anhDaiDien != null)
+                    {
+                        <img src="@Url.Content(anhDaiDien.ImagePath)" alt="@tour.TourName" />
+                    }
+                <div class="ndung_tour">
+                    <h3>@tour.TourName</h3>
+                    <p><strong>Thời gian:</strong> @tour.DurationDays Ngày @tour.DurationNights Đêm</p>
+                    <p><strong>Giá:</strong> @string.Format("{0:N0}", tour.Price)</p>
+                    <!-- NÚT XEM CHI TIẾT -->
+                    <div class="btn_xemDetails">
+                        <a href="@Url.Action("Details", "Tour", new { id = tour.TourId })">
+                            Xem chi tiết
+                        </a>
                     </div>
+                </div>
                 </div>
             }
         </div>

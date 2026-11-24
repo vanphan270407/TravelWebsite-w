@@ -20,6 +20,11 @@
     align-items: center;
     margin-bottom: 15px;
 }
+    .ND_TourRegion span {
+        font-family: Dela Gothic One;
+        font-size:30px;
+        color:#02024b;
+    }
 .Tour_noibat {
     display: flex;
     flex-direction: row;
@@ -58,3 +63,23 @@
     left: 50%;
     transform: translateX(-50%);
 }
+.ndung_tour h3{
+    color:crimson;
+}
+.btn_xemDetails {
+    padding: 8px 0;
+    background-color:#ffa221;
+    border-radius: 16px;
+    margin-bottom: 0;
+    margin-top: auto;
+    text-align: center;
+    align-items: center;
+}
+    .btn_xemDetails a {
+        
+        text-decoration: none;
+        color: aliceblue;
+    }
+        .btn_xemDetails a:hover {
+            color: crimson;
+        }
