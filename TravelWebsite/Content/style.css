@@ -1,0 +1,252 @@
+﻿*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+    
+
+
+/* Hero Section (Ảnh nền) */
+.hero-section {
+    position: relative;
+    background-image: url('/Images/images.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 600px; /* Chiều cao tùy chỉnh */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-position: center;
+}
+
+
+.hero-content h1 {
+    position: relative;
+    color: white;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/*  Search Box (Khung trắng nổi) */
+.search-container {
+    position: relative;
+    background: white;
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Tabs phía trên */
+.search-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: 1px solid #e0e0e0;
+    background: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.3s;
+}
+
+    .tab-btn.active {
+        background-color: #1a7f83; 
+        color: white;
+        border-color: #1a7f83;
+    }
+
+/* Form nhập liệu */
+.search-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    font-weight: 500;
+}
+
+.input-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.input-box {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+    .input-box .label {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 5px;
+    }
+
+    .input-box input {
+        border: none;
+        outline: none;
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a7f83;
+        width: 100%;
+    }
+
+/* Nút tìm kiếm */
+.btn-search {
+    background-color: #1a7f83;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%; /* Để nút cao bằng input */
+}
+
+    .btn-search:hover {
+        background-color: #136164;
+    }
+
+/*  Tags gợi ý */
+.suggest-tags {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #ddd;
+}
+
+.tag:hover {
+        background: white;
+        border-color: #1a7f83;
+        color: #1a7f83;
+}
+
+/* --- CSS CHO USER PROFILE --- */
+.user-profile {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+    .user-profile:hover {
+        background-color: #f8f9fa; /* Hiệu ứng hover nhẹ */
+    }
+
+.user-name {
+    font-size: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #f1f3f4; /* Màu xám nhạt */
+    color: #5f6368; /* Màu chữ xám đậm */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* --- GIAO DIỆN CHO ĐIỆN THOẠI (Màn hình nhỏ hơn 768px) --- */
+@media (max-width: 768px) {
+    /* Chỉnh lại Hero Banner */
+    .hero-section {
+        height: auto;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px; /* Chữ nhỏ lại */
+    }
+
+    /* Chỉnh lại Khung tìm kiếm */
+    .search-container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    /* Các nút Tabs xếp dọc hoặc cuộn ngang */
+    .search-tabs {
+        justify-content: flex-start; /* Giữ tabs sát lề trái để vuốt */
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+
+    .tab-btn {
+        white-space: nowrap;
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    /* Phần Radio (Nước ngoài / Trong nước) */
+    .radio-group {
+        justify-content: center; /* Đưa vào giữa */
+        margin-bottom: 15px;
+    }
+
+    /* Form nhập liệu xếp dọc thay vì nằm ngang */
+    .input-row {
+        flex-direction: column;
+        gap: 12px; /* Khoảng cách giữa các ô */
+        width: 100%;
+    }
+
+    .input-box {
+        width: 100%; /* Ép các ô rộng bằng khung cha */
+        box-sizing: border-box;
+        margin: 0; /* Xóa margin thừa nếu có */
+    }
+
+    .btn-search {
+        width: 100%;
+        justify-content: center;
+        margin-top: 5px;
+    }
+
+    /* Danh sách Tour xếp thành 1 cột */
+    .tour-card {
+        width: 100%; /* Mỗi tour chiếm 1 dòng */
+    }
+}

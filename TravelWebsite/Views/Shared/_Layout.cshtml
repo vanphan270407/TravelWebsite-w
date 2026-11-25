@@ -1,39 +1,174 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="~/Content/style.css" rel="stylesheet" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - My ASP.NET Application</title>
-    @Styles.Render("~/Content/css")
-    @Scripts.Render("~/bundles/modernizr")
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - TravelWebsite</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: #f3f7f8;
+            color: #12303a;
+        }
+
+        /* Thanh menu */
+        .navbar-travel {
+            background: linear-gradient(90deg, #0d5c6e, #1a8a8f);
+        }
+
+            .navbar-travel .navbar-brand {
+                font-weight: 700;
+                font-size: 1.3rem;
+                color: #fff;
+            }
+
+            .navbar-travel .nav-link {
+                color: #e1f0f3;
+                font-weight: 500;
+                padding: 8px 14px;
+                border-radius: 6px;
+            }
+
+                .navbar-travel .nav-link:hover {
+                    background: rgba(255,255,255,.15);
+                    color: #fff;
+                }
+
+        /* Bảng, nút, form cho đẹp hơn một chút */
+        .table {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: #0d5c6e;
+            border-color: #0d5c6e;
+        }
+
+            .btn-primary:hover {
+                background: #09434f;
+                border-color: #09434f;
+            }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #1a8a8f;
+            box-shadow: 0 0 0 .2rem rgba(26,138,143,.2);
+        }
+
+        h2 {
+            font-weight: 700;
+        }
+
+        /* Chân trang */
+        footer {
+            background: #12303a;
+            color: #b8dae1;
+            margin-top: 60px;
+            padding: 28px 0;
+        }
+
+            footer a {
+                color: #fff;
+                text-decoration: none;
+            }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+
+    
+
+    <nav class="navbar navbar-expand-lg navbar-travel">
         <div class="container">
-            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">TRIPPIO</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Tours")">Tour</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Bookings")">Đặt tour</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Hotels")">Khách sạn</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Phương tiện</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Flights")">Máy bay</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "BusTrips")">Xe khách</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "History")">Lịch sử/Thanh toán</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Contact", "Home")">Liên hệ</a></li>
                 </ul>
+                <div class="d-flex align-items-center ms-3">
+                    @if (Session["UserName"] != null)
+                    {
+                        string fullName = Session["UserName"].ToString();
+                        string[] nameParts = fullName.Trim().Split(' ');
+                        string avatarText = "";
+                        if (nameParts.Length >= 2)
+                        {
+                            avatarText = nameParts[0][0].ToString() + nameParts[nameParts.Length - 1][0].ToString();
+                        }
+                        else if (nameParts.Length == 1 && nameParts[0].Length > 0)
+                        {
+                            avatarText = nameParts[0][0].ToString();
+                        }
+
+                        <div class="dropdown">
+                            <div class="user-profile d-flex align-items-center gap-2 dropdown-toggle text-white" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                                <span class="user-name fw-semibold">@fullName</span>
+                                <div class="user-avatar text-uppercase">@avatarText</div>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                                <li><a class="dropdown-item" href="@Url.Action("ThongTinCaNhan", "Auth")"><i class="fas fa-user-circle me-2 text-primary"></i> Thông tin cá nhân</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "History")"><i class="fas fa-suitcase-rolling me-2 text-primary"></i> Lịch sử đặt tour</a></li>
+                                @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+                                {
+                                    <li>
+                                        <a class="dropdown-item text-warning fw-bold" href="@Url.Action("Index", "Admin")">
+                                            <i class="fas fa-cogs me-2"></i> Trang Quản Trị
+                                        </a>
+                                    </li>
+                                }
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="@Url.Action("Logout", "Auth")"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Auth")" class="btn btn-outline-light rounded-pill px-4">
+                            <i class="fas fa-user"></i> Đăng nhập
+                        </a>
+                    }
+                </div>
             </div>
         </div>
     </nav>
-    <div class="container body-content">
+
+    <div class="container">
         @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
-        </footer>
     </div>
 
-    @Scripts.Render("~/bundles/jquery")
-    @Scripts.Render("~/bundles/bootstrap")
+    <footer>
+        <div class="container d-flex justify-content-between flex-wrap">
+            <div>&copy; @DateTime.Now.Year TravelWebsite. Khám phá Việt Nam từ Bắc vào Nam.</div>
+            <div>
+                <a href="@Url.Action("Index", "Tours")">Tour</a> ·
+                <a href="@Url.Action("Contact", "Home")">Liên hệ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
     @RenderSection("scripts", required: false)
 </body>
 </html>

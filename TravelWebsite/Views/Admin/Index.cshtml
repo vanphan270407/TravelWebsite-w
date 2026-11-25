@@ -1,0 +1,138 @@
+﻿@model IEnumerable<TravelWebsite.Models.Category>
+
+@{
+    ViewBag.Title = "Trang quản trị";
+}
+@{
+    var recent = (List<TravelWebsite.Controllers.RecentBookingRow>)ViewBag.Recent;
+}
+<link rel="stylesheet" href="~/Content/Admin.css" />
+<h2 class="my-3">DASHBOARD</h2>
+<link rel="stylesheet" href="~/Content/Admin.css" />
+<h2 class="my-3">DASHBROARD</h2>
+
+<!-- Các ô thống kê -->
+<div class="row4">
+    <div class="card-box">
+        <i class="fa-solid fa-layer-group" style="color:#3498db"></i>
+        <div class="big">@ViewBag.TotalCategories</div><div class="small">DANH MỤC</div>
+    </div>
+    <div class="card-box">
+        <i class="fa-solid fa-map-location-dot" style="color:#f0ad4e"></i>
+        <div class="big">@ViewBag.TotalTours</div><div class="small">TOUR</div>
+    </div>
+    <div class="card-box">
+        <i class="fa-solid fa-users" style="color:#1abc9c"></i>
+        <div class="big">@ViewBag.TotalUsers</div><div class="small">NGƯỜI DÙNG</div>
+    </div>
+    <div class="card-box">
+        <i class="fa-solid fa-cart-shopping" style="color:#e74c3c"></i>
+        <div class="big">@ViewBag.TotalBookings</div><div class="small">ĐƠN ĐẶT TOUR</div>
+    </div>
+</div>
+<!-- Chỉ số quan trọng -->
+<div class="row3">
+    <div class="card-box">
+        <div class="big">@ViewBag.Revenue</div>
+        <div class="small">DOANH THU</div>
+        <div class="sub">Tổng các khoản đã thanh toán</div>
+    </div>
+    <div class="card-box">
+        <div class="big" style="color:#854F0B">@ViewBag.PendingCount</div>
+        <div class="small">ĐƠN CHỜ XỬ LÝ</div>
+        <div class="sub">Chưa có thanh toán</div>
+    </div>
+    <div class="card-box">
+        <div class="big">@ViewBag.AvgRating</div>
+        <div class="small">ĐÁNH GIÁ TRUNG BÌNH</div>
+        <div class="sub">Từ @ViewBag.ReviewCount đánh giá</div>
+    </div>
+</div>
+<!-- Biểu đồ cột -->
+<div class="chart-box">
+    <strong>Số tour theo danh mục</strong>
+    @Html.ActionLink("Quản lý danh mục", "Index", "Categories", null, new { @class = "btn btn-primary btn-sm float-end" })
+    @Html.ActionLink("Quản lý lịch trình", "Index", "Itineraries", null, new { @class = "btn btn-outline-primary btn-sm float-end me-2" })
+    <canvas id="myChart" style="width:100%;max-height:320px"></canvas>
+</div>
+<!-- Vòng tròn phần trăm -->
+<div class="row4">
+    <div class="card-box">
+        Đơn đặt miền Bắc
+        <div class="ring" style="--pct:@ViewBag.PctBac; --color:#378ADD"><span>@ViewBag.PctBac%</span></div>
+    </div>
+    <div class="card-box">
+        Đơn đặt miền Trung
+        <div class="ring" style="--pct:@ViewBag.PctTrung; --color:#1D9E75"><span>@ViewBag.PctTrung%</span></div>
+    </div>
+    <div class="card-box">
+        Đơn đặt miền Nam
+        <div class="ring" style="--pct:@ViewBag.PctNam; --color:#D85A30"><span>@ViewBag.PctNam%</span></div>
+    </div>
+    <div class="card-box">
+        Đơn đã thanh toán
+        <div class="ring" style="--pct:@ViewBag.PctPaid; --color:#BA7517"><span>@ViewBag.PctPaid%</span></div>
+    </div>
+</div>
+<!-- Đơn đặt tour mới nhất -->
+<div class="chart-box">
+    <strong>Đơn đặt tour mới nhất</strong>
+
+    @if (recent.Count == 0)
+    {
+        <div class="recent-empty">Chưa có đơn đặt tour nào.</div>
+    }
+    else
+    {
+        <table class="recent-table">
+            <tr>
+                <th>MÃ</th>
+                <th>KHÁCH HÀNG</th>
+                <th>TOUR</th>
+                <th>NGÀY ĐẶT</th>
+                <th class="recent-right">TRẠNG THÁI</th>
+            </tr>
+           @foreach (var r in recent)
+            {
+                <tr>
+                    <td>#@r.BookingId</td>
+                    <td>@r.Customer</td>
+                    <td>@r.TourName</td>
+                    <td>@r.Date</td>
+                    <td class="recent-right">
+                       @if (r.Paid)
+                        {
+                            <span class="recent-tag recent-ok">Đã thanh toán</span>
+                        }
+                        else
+                        {
+                            <span class="recent-tag recent-wait">Chờ thanh toán</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>
+<canvas id="myChart"></canvas>
+<script src="~/Scripts/Chart.min.js"></script>
+<script>
+    var xValues = JSON.parse('@Html.Raw(Json.Encode(ViewBag.ChartLabels))');
+    var yValues = JSON.parse('@Html.Raw(Json.Encode(ViewBag.ChartValues))');
+
+
+
+    var barColors = ["#378ADD", "#378ADD", "#378ADD", "#1D9E75", "#1D9E75", "#1D9E75", "#D85A30", "#D85A30"];
+
+    new Chart("myChart", {
+        type: "bar",
+        data: {
+            labels: xValues,
+            datasets: [{ backgroundColor: barColors, data: yValues }]
+        },
+        options: {
+            legend: { display: false },
+            scales: { yAxes: [{ ticks: { beginAtZero: true, stepSize: 1 } }] }
+        }
+    });
+</script>

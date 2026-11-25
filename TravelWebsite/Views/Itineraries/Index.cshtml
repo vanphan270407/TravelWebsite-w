@@ -1,0 +1,57 @@
+﻿@model IEnumerable<TravelWebsite.Models.Tour>
+
+@{
+    ViewBag.Title = "Lịch trình tour";
+    var counts = ViewBag.Counts as Dictionary<int, int> ?? new Dictionary<int, int>();
+}
+
+<link rel="stylesheet" href="~/Content/Categories.css?v=5" />
+<link rel="stylesheet" href="~/Content/Itinerary.css?v=1" />
+
+<div class="cat-head">
+    <div>
+        <h2>LỊCH TRÌNH TOUR</h2>
+        <div class="cat-sub">Chọn tour để thêm hoặc sửa lịch trình</div>
+    </div>
+    @Html.ActionLink("← Dashboard", "Index", "Admin", null, new { @class = "cat-btn cat-btn-outline" })
+</div>
+
+<div class="cat-box">
+    @if (!Model.Any())
+    {
+        <div class="it-empty">Chưa có tour nào. Cần có tour trước khi nhập lịch trình.</div>
+    }
+    else
+    {
+        <table class="cat-table">
+            <tr>
+                <th>MÃ</th>
+                <th>TÊN TOUR</th>
+                <th>MIỀN</th>
+                <th>LỊCH TRÌNH</th>
+                <th class="cat-right">THAO TÁC</th>
+            </tr>
+            @foreach (var t in Model)
+            {
+                string catName = t.Category != null ? t.Category.Name : "";
+                string region = "Khác";
+                string css = "cat-other";
+                if (catName.StartsWith("Miền Bắc")) { region = "Bắc"; css = "cat-bac"; }
+                else if (catName.StartsWith("Miền Trung")) { region = "Trung"; css = "cat-trung"; }
+                else if (catName.StartsWith("Miền Nam")) { region = "Nam"; css = "cat-nam"; }
+
+                int n = counts.ContainsKey(t.TourId) ? counts[t.TourId] : 0;
+
+                <tr>
+                    <td>@t.TourId</td>
+                    <td>@t.TourName</td>
+                    <td><span class="cat-tag @css">@region</span></td>
+                    <td>@(n == 0 ? "Chưa có" : n + " ngày")</td>
+                    <td class="cat-right">
+                        @Html.ActionLink("Lịch trình", "Manage", new { id = t.TourId }, new { @class = "cat-btn cat-btn-edit" })
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>

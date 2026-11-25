@@ -1,0 +1,57 @@
+﻿@model TravelWebsite.Models.Booking
+
+@{
+    ViewBag.Title = "Dặt Tours";
+}
+
+<h2 class="mt-4">Đặt tour</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="mb-3">
+        <label>Tên tour</label>
+        @Html.DropDownList("TourId", null, "-- Chọn tour --", new { @class = "form-select", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Tên khách hàng</label>
+        @Html.TextBoxFor(m => m.CustomerName, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Số điện thoại</label>
+        @Html.TextBoxFor(m => m.Phone, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Ngày đi</label>
+        @Html.TextBoxFor(m => m.DepartureDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Ngày về</label>
+        @Html.TextBoxFor(m => m.ReturnDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Số người</label>
+        @Html.TextBoxFor(m => m.NumberOfPeople, new { @class = "form-control", type = "number", min = "1", value = "1" })
+    </div>
+
+    <div class="mb-3">
+        <label>Ghi chú</label>
+        @Html.TextAreaFor(m => m.Note, new { @class = "form-control", rows = "3" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Đặt tour</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+}
+
+

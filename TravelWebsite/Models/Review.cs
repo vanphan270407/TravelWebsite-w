@@ -14,6 +14,12 @@ namespace TravelWebsite.Models
     
     public partial class Review
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Review()
+        {
+            this.ReviewImages = new HashSet<ReviewImage>();
+        }
+    
         public int ReviewId { get; set; }
         public int UserId { get; set; }
         public int TourId { get; set; }
@@ -23,5 +29,7 @@ namespace TravelWebsite.Models
     
         public virtual Tour Tour { get; set; }
         public virtual User User { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ReviewImage> ReviewImages { get; set; }
     }
 }

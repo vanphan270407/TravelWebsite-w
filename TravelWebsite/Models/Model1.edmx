@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="TravelWebsiteModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="TravelWebsiteModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="ActivityLog">
           <Key>
             <PropertyRef Name="LogId" />
@@ -24,6 +24,44 @@
           <Property Name="BookingDate" Type="datetime" Nullable="false" />
           <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="DepartureDate" Type="datetime" />
+          <Property Name="ReturnDate" Type="datetime" />
+          <Property Name="NumberOfPeople" Type="int" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="BusBooking">
+          <Key>
+            <PropertyRef Name="BusBookingId" />
+          </Key>
+          <Property Name="BusBookingId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BusTripId" Type="int" Nullable="false" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="NumberOfSeats" Type="int" Nullable="false" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="BookingDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="500" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="TravelDate" Type="date" />
+          <Property Name="ReturnDate" Type="date" />
+        </EntityType>
+        <EntityType Name="BusTrip">
+          <Key>
+            <PropertyRef Name="BusTripId" />
+          </Key>
+          <Property Name="BusTripId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Company" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="BusType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DepartureCity" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ArrivalCity" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DepartureTime" Type="time" Precision="0" Nullable="false" />
+          <Property Name="ArrivalTime" Type="time" Precision="0" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="0" Nullable="false" />
         </EntityType>
         <EntityType Name="Category">
           <Key>
@@ -31,6 +69,67 @@
           </Key>
           <Property Name="CategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Flight">
+          <Key>
+            <PropertyRef Name="FlightId" />
+          </Key>
+          <Property Name="FlightId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Airline" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="FlightNumber" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DepartureCity" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ArrivalCity" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DepartureTime" Type="time" Precision="0" Nullable="false" />
+          <Property Name="ArrivalTime" Type="time" Precision="0" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FlightBooking">
+          <Key>
+            <PropertyRef Name="FlightBookingId" />
+          </Key>
+          <Property Name="FlightBookingId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FlightId" Type="int" Nullable="false" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="NumberOfTickets" Type="int" Nullable="false" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="BookingDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="500" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="TravelDate" Type="date" />
+          <Property Name="ReturnDate" Type="date" />
+        </EntityType>
+        <EntityType Name="Hotel">
+          <Key>
+            <PropertyRef Name="HotelId" />
+          </Key>
+          <Property Name="HotelId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HotelName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="300" />
+          <Property Name="Stars" Type="int" Nullable="false" />
+          <Property Name="PricePerNight" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="HotelBooking">
+          <Key>
+            <PropertyRef Name="HotelBookingId" />
+          </Key>
+          <Property Name="HotelBookingId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HotelId" Type="int" Nullable="false" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CheckInDate" Type="date" Nullable="false" />
+          <Property Name="CheckOutDate" Type="date" Nullable="false" />
+          <Property Name="NumberOfRooms" Type="int" Nullable="false" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="BookingDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="500" />
+          <Property Name="UserId" Type="int" />
         </EntityType>
         <EntityType Name="Payment">
           <Key>
@@ -41,6 +140,22 @@
           <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Method" Type="nvarchar" MaxLength="50" />
           <Property Name="PaymentDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PaymentTransaction">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderType" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="VnpTransactionNo" Type="varchar" MaxLength="50" />
+          <Property Name="BankCode" Type="varchar" MaxLength="20" />
+          <Property Name="ResponseCode" Type="varchar" MaxLength="10" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="PaidAt" Type="datetime" />
+          <Property Name="UserId" Type="int" />
         </EntityType>
         <EntityType Name="Review">
           <Key>
@@ -53,6 +168,24 @@
           <Property Name="Comment" Type="nvarchar(max)" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
+        <EntityType Name="ReviewImage">
+          <Key>
+            <PropertyRef Name="ReviewImageId" />
+          </Key>
+          <Property Name="ReviewImageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+          <Property Name="ImagePath" Type="nvarchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
         <EntityType Name="Tour">
           <Key>
             <PropertyRef Name="TourId" />
@@ -62,16 +195,18 @@
           <Property Name="TourName" Type="nvarchar" MaxLength="200" Nullable="false" />
           <Property Name="Price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Description" Type="nvarchar(max)" />
-          <Property Name="DurationDays" Type="int" />
-          <Property Name="DurationNights" Type="int" />
+          <Property Name="Duration" Type="nvarchar" MaxLength="20" />
         </EntityType>
-        <EntityType Name="TourImage">
+        <EntityType Name="TourItinerary">
           <Key>
-            <PropertyRef Name="ImageId" />
+            <PropertyRef Name="ItineraryId" />
           </Key>
-          <Property Name="ImageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItineraryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="TourId" Type="int" Nullable="false" />
-          <Property Name="ImagePath" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DayNumber" Type="int" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Meals" Type="nvarchar" MaxLength="100" />
+          <Property Name="Description" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -107,6 +242,78 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_BusBooking_BusTrip">
+          <End Role="BusTrip" Type="Self.BusTrip" Multiplicity="1" />
+          <End Role="BusBooking" Type="Self.BusBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BusTrip">
+              <PropertyRef Name="BusTripId" />
+            </Principal>
+            <Dependent Role="BusBooking">
+              <PropertyRef Name="BusTripId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BusBooking_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="BusBooking" Type="Self.BusBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="BusBooking">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FlightBooking_Flight">
+          <End Role="Flight" Type="Self.Flight" Multiplicity="1" />
+          <End Role="FlightBooking" Type="Self.FlightBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flight">
+              <PropertyRef Name="FlightId" />
+            </Principal>
+            <Dependent Role="FlightBooking">
+              <PropertyRef Name="FlightId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FlightBookingUser">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="FlightBooking" Type="Self.FlightBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="FlightBooking">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HotelBooking_Hotel">
+          <End Role="Hotel" Type="Self.Hotel" Multiplicity="1" />
+          <End Role="HotelBooking" Type="Self.HotelBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotel">
+              <PropertyRef Name="HotelId" />
+            </Principal>
+            <Dependent Role="HotelBooking">
+              <PropertyRef Name="HotelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HotelBooking_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="HotelBooking" Type="Self.HotelBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="HotelBooking">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Log_User">
           <End Role="User" Type="Self.User" Multiplicity="1" />
           <End Role="ActivityLog" Type="Self.ActivityLog" Multiplicity="*" />
@@ -128,6 +335,18 @@
             </Principal>
             <Dependent Role="Payment">
               <PropertyRef Name="BookingId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PaymentTransaction_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="PaymentTransaction" Type="Self.PaymentTransaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="PaymentTransaction">
+              <PropertyRef Name="UserId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -155,6 +374,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ReviewImage_Review">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewImage" Type="Self.ReviewImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewImage">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Tour_Category">
           <End Role="Category" Type="Self.Category" Multiplicity="1" />
           <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
@@ -167,16 +398,16 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TourImage_Tour">
+        <Association Name="FK_TourItinerary_Tour">
           <End Role="Tour" Type="Self.Tour" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
-          <End Role="TourImage" Type="Self.TourImage" Multiplicity="*" />
+          <End Role="TourItinerary" Type="Self.TourItinerary" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Tour">
               <PropertyRef Name="TourId" />
             </Principal>
-            <Dependent Role="TourImage">
+            <Dependent Role="TourItinerary">
               <PropertyRef Name="TourId" />
             </Dependent>
           </ReferentialConstraint>
@@ -184,11 +415,20 @@
         <EntityContainer Name="TravelWebsiteModelStoreContainer">
           <EntitySet Name="ActivityLog" EntityType="Self.ActivityLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Booking" EntityType="Self.Booking" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BusBooking" EntityType="Self.BusBooking" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BusTrip" EntityType="Self.BusTrip" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Flight" EntityType="Self.Flight" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FlightBooking" EntityType="Self.FlightBooking" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Hotel" EntityType="Self.Hotel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HotelBooking" EntityType="Self.HotelBooking" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Payment" EntityType="Self.Payment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PaymentTransaction" EntityType="Self.PaymentTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Review" EntityType="Self.Review" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewImage" EntityType="Self.ReviewImage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tour" EntityType="Self.Tour" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="TourImage" EntityType="Self.TourImage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TourItinerary" EntityType="Self.TourItinerary" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_Booking_Tour" Association="Self.FK_Booking_Tour">
             <End Role="Tour" EntitySet="Tour" />
@@ -198,6 +438,30 @@
             <End Role="User" EntitySet="User" />
             <End Role="Booking" EntitySet="Booking" />
           </AssociationSet>
+          <AssociationSet Name="FK_BusBooking_BusTrip" Association="Self.FK_BusBooking_BusTrip">
+            <End Role="BusTrip" EntitySet="BusTrip" />
+            <End Role="BusBooking" EntitySet="BusBooking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BusBooking_User" Association="Self.FK_BusBooking_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="BusBooking" EntitySet="BusBooking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FlightBooking_Flight" Association="Self.FK_FlightBooking_Flight">
+            <End Role="Flight" EntitySet="Flight" />
+            <End Role="FlightBooking" EntitySet="FlightBooking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FlightBookingUser" Association="Self.FK_FlightBookingUser">
+            <End Role="User" EntitySet="User" />
+            <End Role="FlightBooking" EntitySet="FlightBooking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HotelBooking_Hotel" Association="Self.FK_HotelBooking_Hotel">
+            <End Role="Hotel" EntitySet="Hotel" />
+            <End Role="HotelBooking" EntitySet="HotelBooking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HotelBooking_User" Association="Self.FK_HotelBooking_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="HotelBooking" EntitySet="HotelBooking" />
+          </AssociationSet>
           <AssociationSet Name="FK_Log_User" Association="Self.FK_Log_User">
             <End Role="User" EntitySet="User" />
             <End Role="ActivityLog" EntitySet="ActivityLog" />
@@ -205,6 +469,10 @@
           <AssociationSet Name="FK_Payment_Booking" Association="Self.FK_Payment_Booking">
             <End Role="Booking" EntitySet="Booking" />
             <End Role="Payment" EntitySet="Payment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PaymentTransaction_User" Association="Self.FK_PaymentTransaction_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="PaymentTransaction" EntitySet="PaymentTransaction" />
           </AssociationSet>
           <AssociationSet Name="FK_Review_Tour" Association="Self.FK_Review_Tour">
             <End Role="Tour" EntitySet="Tour" />
@@ -214,16 +482,21 @@
             <End Role="User" EntitySet="User" />
             <End Role="Review" EntitySet="Review" />
           </AssociationSet>
+          <AssociationSet Name="FK_ReviewImage_Review" Association="Self.FK_ReviewImage_Review">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="ReviewImage" EntitySet="ReviewImage" />
+          </AssociationSet>
           <AssociationSet Name="FK_Tour_Category" Association="Self.FK_Tour_Category">
             <End Role="Category" EntitySet="Category" />
             <End Role="Tour" EntitySet="Tour" />
           </AssociationSet>
-          <AssociationSet Name="FK_TourImage_Tour" Association="Self.FK_TourImage_Tour">
+          <AssociationSet Name="FK_TourItinerary_Tour" Association="Self.FK_TourItinerary_Tour">
             <End Role="Tour" EntitySet="Tour" />
-            <End Role="TourImage" EntitySet="TourImage" />
+            <End Role="TourItinerary" EntitySet="TourItinerary" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="TravelWebsiteModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -247,9 +520,50 @@
           <Property Name="BookingDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DepartureDate" Type="DateTime" Precision="3" />
+          <Property Name="ReturnDate" Type="DateTime" Precision="3" />
+          <Property Name="NumberOfPeople" Type="Int32" Nullable="false" />
+          <Property Name="Note" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Tour" Relationship="Self.FK_Booking_Tour" FromRole="Booking" ToRole="Tour" />
           <NavigationProperty Name="User" Relationship="Self.FK_Booking_User" FromRole="Booking" ToRole="User" />
           <NavigationProperty Name="Payments" Relationship="Self.FK_Payment_Booking" FromRole="Booking" ToRole="Payment" />
+        </EntityType>
+        <EntityType Name="BusBooking">
+          <Key>
+            <PropertyRef Name="BusBookingId" />
+          </Key>
+          <Property Name="BusBookingId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BusTripId" Type="Int32" Nullable="false" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NumberOfSeats" Type="Int32" Nullable="false" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="BookingDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Note" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="TravelDate" Type="DateTime" Precision="0" />
+          <Property Name="ReturnDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="BusTrip" Relationship="Self.FK_BusBooking_BusTrip" FromRole="BusBooking" ToRole="BusTrip" />
+          <NavigationProperty Name="User" Relationship="Self.FK_BusBooking_User" FromRole="BusBooking" ToRole="User" />
+        </EntityType>
+        <EntityType Name="BusTrip">
+          <Key>
+            <PropertyRef Name="BusTripId" />
+          </Key>
+          <Property Name="BusTripId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Company" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BusType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DepartureCity" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ArrivalCity" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DepartureTime" Type="Time" Nullable="false" Precision="0" />
+          <Property Name="ArrivalTime" Type="Time" Nullable="false" Precision="0" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <NavigationProperty Name="BusBookings" Relationship="Self.FK_BusBooking_BusTrip" FromRole="BusTrip" ToRole="BusBooking" />
         </EntityType>
         <EntityType Name="Category">
           <Key>
@@ -258,6 +572,73 @@
           <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Tours" Relationship="Self.FK_Tour_Category" FromRole="Category" ToRole="Tour" />
+        </EntityType>
+        <EntityType Name="Flight">
+          <Key>
+            <PropertyRef Name="FlightId" />
+          </Key>
+          <Property Name="FlightId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Airline" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FlightNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DepartureCity" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ArrivalCity" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DepartureTime" Type="Time" Nullable="false" Precision="0" />
+          <Property Name="ArrivalTime" Type="Time" Nullable="false" Precision="0" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <NavigationProperty Name="FlightBookings" Relationship="Self.FK_FlightBooking_Flight" FromRole="Flight" ToRole="FlightBooking" />
+        </EntityType>
+        <EntityType Name="FlightBooking">
+          <Key>
+            <PropertyRef Name="FlightBookingId" />
+          </Key>
+          <Property Name="FlightBookingId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FlightId" Type="Int32" Nullable="false" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NumberOfTickets" Type="Int32" Nullable="false" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="BookingDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Note" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="TravelDate" Type="DateTime" Precision="0" />
+          <Property Name="ReturnDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Flight" Relationship="Self.FK_FlightBooking_Flight" FromRole="FlightBooking" ToRole="Flight" />
+          <NavigationProperty Name="User" Relationship="Self.FK_FlightBookingUser" FromRole="FlightBooking" ToRole="User" />
+        </EntityType>
+        <EntityType Name="Hotel">
+          <Key>
+            <PropertyRef Name="HotelId" />
+          </Key>
+          <Property Name="HotelId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HotelName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Stars" Type="Int32" Nullable="false" />
+          <Property Name="PricePerNight" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="HotelBookings" Relationship="Self.FK_HotelBooking_Hotel" FromRole="Hotel" ToRole="HotelBooking" />
+        </EntityType>
+        <EntityType Name="HotelBooking">
+          <Key>
+            <PropertyRef Name="HotelBookingId" />
+          </Key>
+          <Property Name="HotelBookingId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HotelId" Type="Int32" Nullable="false" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CheckInDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="CheckOutDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="NumberOfRooms" Type="Int32" Nullable="false" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="BookingDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Note" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="Int32" />
+          <NavigationProperty Name="Hotel" Relationship="Self.FK_HotelBooking_Hotel" FromRole="HotelBooking" ToRole="Hotel" />
+          <NavigationProperty Name="User" Relationship="Self.FK_HotelBooking_User" FromRole="HotelBooking" ToRole="User" />
         </EntityType>
         <EntityType Name="Payment">
           <Key>
@@ -269,6 +650,23 @@
           <Property Name="Method" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="PaymentDate" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="Booking" Relationship="Self.FK_Payment_Booking" FromRole="Payment" ToRole="Booking" />
+        </EntityType>
+        <EntityType Name="PaymentTransaction">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="VnpTransactionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BankCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ResponseCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PaidAt" Type="DateTime" Precision="3" />
+          <Property Name="UserId" Type="Int32" />
+          <NavigationProperty Name="User" Relationship="Self.FK_PaymentTransaction_User" FromRole="PaymentTransaction" ToRole="User" />
         </EntityType>
         <EntityType Name="Review">
           <Key>
@@ -282,6 +680,26 @@
           <Property Name="CreatedAt" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Tour" Relationship="Self.FK_Review_Tour" FromRole="Review" ToRole="Tour" />
           <NavigationProperty Name="User" Relationship="Self.FK_Review_User" FromRole="Review" ToRole="User" />
+          <NavigationProperty Name="ReviewImages" Relationship="Self.FK_ReviewImage_Review" FromRole="Review" ToRole="ReviewImage" />
+        </EntityType>
+        <EntityType Name="ReviewImage">
+          <Key>
+            <PropertyRef Name="ReviewImageId" />
+          </Key>
+          <Property Name="ReviewImageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <Property Name="ImagePath" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Review" Relationship="Self.FK_ReviewImage_Review" FromRole="ReviewImage" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
         <EntityType Name="Tour">
           <Key>
@@ -292,12 +710,23 @@
           <Property Name="TourName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Duration" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Bookings" Relationship="Self.FK_Booking_Tour" FromRole="Tour" ToRole="Booking" />
           <NavigationProperty Name="Category" Relationship="Self.FK_Tour_Category" FromRole="Tour" ToRole="Category" />
           <NavigationProperty Name="Reviews" Relationship="Self.FK_Review_Tour" FromRole="Tour" ToRole="Review" />
-          <NavigationProperty Name="TourImages" Relationship="TravelWebsiteModel.FK_TourImage_Tour" FromRole="Tour" ToRole="TourImage" />
-          <Property Name="DurationDays" Type="Int32" />
-          <Property Name="DurationNights" Type="Int32" />
+          <NavigationProperty Name="TourItineraries" Relationship="Self.FK_TourItinerary_Tour" FromRole="Tour" ToRole="TourItinerary" />
+        </EntityType>
+        <EntityType Name="TourItinerary">
+          <Key>
+            <PropertyRef Name="ItineraryId" />
+          </Key>
+          <Property Name="ItineraryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TourId" Type="Int32" Nullable="false" />
+          <Property Name="DayNumber" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Meals" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tour" Relationship="Self.FK_TourItinerary_Tour" FromRole="TourItinerary" ToRole="Tour" />
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -310,6 +739,10 @@
           <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="ActivityLogs" Relationship="Self.FK_Log_User" FromRole="User" ToRole="ActivityLog" />
           <NavigationProperty Name="Bookings" Relationship="Self.FK_Booking_User" FromRole="User" ToRole="Booking" />
+          <NavigationProperty Name="BusBookings" Relationship="Self.FK_BusBooking_User" FromRole="User" ToRole="BusBooking" />
+          <NavigationProperty Name="FlightBookings" Relationship="Self.FK_FlightBookingUser" FromRole="User" ToRole="FlightBooking" />
+          <NavigationProperty Name="HotelBookings" Relationship="Self.FK_HotelBooking_User" FromRole="User" ToRole="HotelBooking" />
+          <NavigationProperty Name="PaymentTransactions" Relationship="Self.FK_PaymentTransaction_User" FromRole="User" ToRole="PaymentTransaction" />
           <NavigationProperty Name="Reviews" Relationship="Self.FK_Review_User" FromRole="User" ToRole="Review" />
         </EntityType>
         <Association Name="FK_Log_User">
@@ -360,6 +793,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_BusBooking_BusTrip">
+          <End Role="BusTrip" Type="Self.BusTrip" Multiplicity="1" />
+          <End Role="BusBooking" Type="Self.BusBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BusTrip">
+              <PropertyRef Name="BusTripId" />
+            </Principal>
+            <Dependent Role="BusBooking">
+              <PropertyRef Name="BusTripId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BusBooking_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="BusBooking" Type="Self.BusBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="BusBooking">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Tour_Category">
           <End Role="Category" Type="Self.Category" Multiplicity="1" />
           <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
@@ -369,6 +826,66 @@
             </Principal>
             <Dependent Role="Tour">
               <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FlightBooking_Flight">
+          <End Role="Flight" Type="Self.Flight" Multiplicity="1" />
+          <End Role="FlightBooking" Type="Self.FlightBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flight">
+              <PropertyRef Name="FlightId" />
+            </Principal>
+            <Dependent Role="FlightBooking">
+              <PropertyRef Name="FlightId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FlightBookingUser">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="FlightBooking" Type="Self.FlightBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="FlightBooking">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HotelBooking_Hotel">
+          <End Role="Hotel" Type="Self.Hotel" Multiplicity="1" />
+          <End Role="HotelBooking" Type="Self.HotelBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotel">
+              <PropertyRef Name="HotelId" />
+            </Principal>
+            <Dependent Role="HotelBooking">
+              <PropertyRef Name="HotelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HotelBooking_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="HotelBooking" Type="Self.HotelBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="HotelBooking">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PaymentTransaction_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="PaymentTransaction" Type="Self.PaymentTransaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="PaymentTransaction">
+              <PropertyRef Name="UserId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -396,13 +913,49 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ReviewImage_Review">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewImage" Type="Self.ReviewImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewImage">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourItinerary_Tour">
+          <End Role="Tour" Type="Self.Tour" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TourItinerary" Type="Self.TourItinerary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tour">
+              <PropertyRef Name="TourId" />
+            </Principal>
+            <Dependent Role="TourItinerary">
+              <PropertyRef Name="TourId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="TravelWebsiteEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="ActivityLogs" EntityType="Self.ActivityLog" />
           <EntitySet Name="Bookings" EntityType="Self.Booking" />
+          <EntitySet Name="BusBookings" EntityType="Self.BusBooking" />
+          <EntitySet Name="BusTrips" EntityType="Self.BusTrip" />
           <EntitySet Name="Categories" EntityType="Self.Category" />
+          <EntitySet Name="Flights" EntityType="Self.Flight" />
+          <EntitySet Name="FlightBookings" EntityType="Self.FlightBooking" />
+          <EntitySet Name="Hotels" EntityType="Self.Hotel" />
+          <EntitySet Name="HotelBookings" EntityType="Self.HotelBooking" />
           <EntitySet Name="Payments" EntityType="Self.Payment" />
+          <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransaction" />
           <EntitySet Name="Reviews" EntityType="Self.Review" />
+          <EntitySet Name="ReviewImages" EntityType="Self.ReviewImage" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
           <EntitySet Name="Tours" EntityType="Self.Tour" />
+          <EntitySet Name="TourItineraries" EntityType="Self.TourItinerary" />
           <EntitySet Name="Users" EntityType="Self.User" />
           <AssociationSet Name="FK_Log_User" Association="Self.FK_Log_User">
             <End Role="User" EntitySet="Users" />
@@ -420,9 +973,37 @@
             <End Role="Booking" EntitySet="Bookings" />
             <End Role="Payment" EntitySet="Payments" />
           </AssociationSet>
+          <AssociationSet Name="FK_BusBooking_BusTrip" Association="Self.FK_BusBooking_BusTrip">
+            <End Role="BusTrip" EntitySet="BusTrips" />
+            <End Role="BusBooking" EntitySet="BusBookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BusBooking_User" Association="Self.FK_BusBooking_User">
+            <End Role="User" EntitySet="Users" />
+            <End Role="BusBooking" EntitySet="BusBookings" />
+          </AssociationSet>
           <AssociationSet Name="FK_Tour_Category" Association="Self.FK_Tour_Category">
             <End Role="Category" EntitySet="Categories" />
             <End Role="Tour" EntitySet="Tours" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FlightBooking_Flight" Association="Self.FK_FlightBooking_Flight">
+            <End Role="Flight" EntitySet="Flights" />
+            <End Role="FlightBooking" EntitySet="FlightBookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FlightBookingUser" Association="Self.FK_FlightBookingUser">
+            <End Role="User" EntitySet="Users" />
+            <End Role="FlightBooking" EntitySet="FlightBookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HotelBooking_Hotel" Association="Self.FK_HotelBooking_Hotel">
+            <End Role="Hotel" EntitySet="Hotels" />
+            <End Role="HotelBooking" EntitySet="HotelBookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HotelBooking_User" Association="Self.FK_HotelBooking_User">
+            <End Role="User" EntitySet="Users" />
+            <End Role="HotelBooking" EntitySet="HotelBookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PaymentTransaction_User" Association="Self.FK_PaymentTransaction_User">
+            <End Role="User" EntitySet="Users" />
+            <End Role="PaymentTransaction" EntitySet="PaymentTransactions" />
           </AssociationSet>
           <AssociationSet Name="FK_Review_Tour" Association="Self.FK_Review_Tour">
             <End Role="Tour" EntitySet="Tours" />
@@ -432,35 +1013,15 @@
             <End Role="User" EntitySet="Users" />
             <End Role="Review" EntitySet="Reviews" />
           </AssociationSet>
-          <EntitySet Name="TourImages" EntityType="TravelWebsiteModel.TourImage" />
-          <AssociationSet Name="FK_TourImage_Tour" Association="TravelWebsiteModel.FK_TourImage_Tour">
+          <AssociationSet Name="FK_ReviewImage_Review" Association="Self.FK_ReviewImage_Review">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="ReviewImage" EntitySet="ReviewImages" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourItinerary_Tour" Association="Self.FK_TourItinerary_Tour">
             <End Role="Tour" EntitySet="Tours" />
-            <End Role="TourImage" EntitySet="TourImages" />
+            <End Role="TourItinerary" EntitySet="TourItineraries" />
           </AssociationSet>
         </EntityContainer>
-        <EntityType Name="TourImage">
-          <Key>
-            <PropertyRef Name="ImageId" />
-          </Key>
-          <Property Name="ImageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TourId" Type="Int32" Nullable="false" />
-          <Property Name="ImagePath" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Tour" Relationship="TravelWebsiteModel.FK_TourImage_Tour" FromRole="TourImage" ToRole="Tour" />
-        </EntityType>
-        <Association Name="FK_TourImage_Tour">
-          <End Type="TravelWebsiteModel.Tour" Role="Tour" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="TravelWebsiteModel.TourImage" Role="TourImage" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Tour">
-              <PropertyRef Name="TourId" />
-            </Principal>
-            <Dependent Role="TourImage">
-              <PropertyRef Name="TourId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -486,6 +1047,46 @@
                 <ScalarProperty Name="BookingDate" ColumnName="BookingDate" />
                 <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="DepartureDate" ColumnName="DepartureDate" />
+                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
+                <ScalarProperty Name="NumberOfPeople" ColumnName="NumberOfPeople" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BusBookings">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.BusBooking">
+              <MappingFragment StoreEntitySet="BusBooking">
+                <ScalarProperty Name="BusBookingId" ColumnName="BusBookingId" />
+                <ScalarProperty Name="BusTripId" ColumnName="BusTripId" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="NumberOfSeats" ColumnName="NumberOfSeats" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="BookingDate" ColumnName="BookingDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="TravelDate" ColumnName="TravelDate" />
+                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BusTrips">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.BusTrip">
+              <MappingFragment StoreEntitySet="BusTrip">
+                <ScalarProperty Name="BusTripId" ColumnName="BusTripId" />
+                <ScalarProperty Name="Company" ColumnName="Company" />
+                <ScalarProperty Name="BusType" ColumnName="BusType" />
+                <ScalarProperty Name="DepartureCity" ColumnName="DepartureCity" />
+                <ScalarProperty Name="ArrivalCity" ColumnName="ArrivalCity" />
+                <ScalarProperty Name="DepartureTime" ColumnName="DepartureTime" />
+                <ScalarProperty Name="ArrivalTime" ColumnName="ArrivalTime" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -497,6 +1098,71 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Flights">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.Flight">
+              <MappingFragment StoreEntitySet="Flight">
+                <ScalarProperty Name="FlightId" ColumnName="FlightId" />
+                <ScalarProperty Name="Airline" ColumnName="Airline" />
+                <ScalarProperty Name="FlightNumber" ColumnName="FlightNumber" />
+                <ScalarProperty Name="DepartureCity" ColumnName="DepartureCity" />
+                <ScalarProperty Name="ArrivalCity" ColumnName="ArrivalCity" />
+                <ScalarProperty Name="DepartureTime" ColumnName="DepartureTime" />
+                <ScalarProperty Name="ArrivalTime" ColumnName="ArrivalTime" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FlightBookings">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.FlightBooking">
+              <MappingFragment StoreEntitySet="FlightBooking">
+                <ScalarProperty Name="FlightBookingId" ColumnName="FlightBookingId" />
+                <ScalarProperty Name="FlightId" ColumnName="FlightId" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="NumberOfTickets" ColumnName="NumberOfTickets" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="BookingDate" ColumnName="BookingDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="TravelDate" ColumnName="TravelDate" />
+                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Hotels">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.Hotel">
+              <MappingFragment StoreEntitySet="Hotel">
+                <ScalarProperty Name="HotelId" ColumnName="HotelId" />
+                <ScalarProperty Name="HotelName" ColumnName="HotelName" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Stars" ColumnName="Stars" />
+                <ScalarProperty Name="PricePerNight" ColumnName="PricePerNight" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HotelBookings">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.HotelBooking">
+              <MappingFragment StoreEntitySet="HotelBooking">
+                <ScalarProperty Name="HotelBookingId" ColumnName="HotelBookingId" />
+                <ScalarProperty Name="HotelId" ColumnName="HotelId" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CheckInDate" ColumnName="CheckInDate" />
+                <ScalarProperty Name="CheckOutDate" ColumnName="CheckOutDate" />
+                <ScalarProperty Name="NumberOfRooms" ColumnName="NumberOfRooms" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="BookingDate" ColumnName="BookingDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Payments">
             <EntityTypeMapping TypeName="TravelWebsiteModel.Payment">
               <MappingFragment StoreEntitySet="Payment">
@@ -505,6 +1171,23 @@
                 <ScalarProperty Name="Amount" ColumnName="Amount" />
                 <ScalarProperty Name="Method" ColumnName="Method" />
                 <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaymentTransactions">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.PaymentTransaction">
+              <MappingFragment StoreEntitySet="PaymentTransaction">
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+                <ScalarProperty Name="OrderType" ColumnName="OrderType" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="VnpTransactionNo" ColumnName="VnpTransactionNo" />
+                <ScalarProperty Name="BankCode" ColumnName="BankCode" />
+                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="PaidAt" ColumnName="PaidAt" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -520,15 +1203,46 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="ReviewImages">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.ReviewImage">
+              <MappingFragment StoreEntitySet="ReviewImage">
+                <ScalarProperty Name="ReviewImageId" ColumnName="ReviewImageId" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Tours">
             <EntityTypeMapping TypeName="TravelWebsiteModel.Tour">
               <MappingFragment StoreEntitySet="Tour">
-                <ScalarProperty Name="DurationNights" ColumnName="DurationNights" />
-                <ScalarProperty Name="DurationDays" ColumnName="DurationDays" />
                 <ScalarProperty Name="TourId" ColumnName="TourId" />
                 <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
                 <ScalarProperty Name="TourName" ColumnName="TourName" />
                 <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Duration" ColumnName="Duration" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TourItineraries">
+            <EntityTypeMapping TypeName="TravelWebsiteModel.TourItinerary">
+              <MappingFragment StoreEntitySet="TourItinerary">
+                <ScalarProperty Name="ItineraryId" ColumnName="ItineraryId" />
+                <ScalarProperty Name="TourId" ColumnName="TourId" />
+                <ScalarProperty Name="DayNumber" ColumnName="DayNumber" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Meals" ColumnName="Meals" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -541,15 +1255,6 @@
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="Password" ColumnName="Password" />
                 <ScalarProperty Name="Role" ColumnName="Role" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TourImages">
-            <EntityTypeMapping TypeName="TravelWebsiteModel.TourImage">
-              <MappingFragment StoreEntitySet="TourImage">
-                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
-                <ScalarProperty Name="TourId" ColumnName="TourId" />
-                <ScalarProperty Name="ImageId" ColumnName="ImageId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

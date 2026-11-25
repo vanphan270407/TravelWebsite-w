@@ -1,0 +1,123 @@
+﻿
+@model TravelWebsite.Models.TourItinerary
+
+@{
+    ViewBag.Title = "Sửa ngày";
+
+    bool sang = ViewBag.Sang == true;
+    bool trua = ViewBag.Trua == true;
+    bool toi = ViewBag.Toi == true;
+
+    var danhSachNgay = ViewBag.DanhSachNgay
+        as System.Collections.Generic.IEnumerable<TravelWebsite.Models.TourItinerary>;
+}
+
+<link rel="stylesheet" href="~/Content/Categories.css" />
+<link rel="stylesheet" href="~/Content/Itinerary.css?v=2" />
+
+<div class="cat-head">
+    <div>
+        <h2>SỬA NGÀY</h2>
+        <div class="cat-sub">@ViewBag.TourName</div>
+    </div>
+
+    @Html.ActionLink("← Quay lại lịch trình", "Manage",
+            new { id = Model.TourId },
+            new { @class = "cat-btn cat-btn-outline" })
+</div>
+
+<div class="it-layout">
+
+    <!-- BẢNG BÊN TRÁI: FORM SỬA NGÀY -->
+    <div class="cat-box cat-pad it-form-box">
+
+        @using (Html.BeginForm("Edit", "Itineraries", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.ItineraryId)
+            @Html.HiddenFor(m => m.TourId)
+
+            <div class="it-two it-field">
+                <div>
+                    <label class="cat-label">NGÀY</label>
+                    @Html.TextBoxFor(m => m.DayNumber,
+                             new { @class = "form-control", type = "number", min = "1" })
+                    @Html.ValidationMessageFor(m => m.DayNumber, "", new { @class = "it-err" })
+                </div>
+
+                <div>
+                    <label class="cat-label">TIÊU ĐỀ</label>
+                    @Html.TextBoxFor(m => m.Title,
+                             new { @class = "form-control", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Title, "", new { @class = "it-err" })
+                </div>
+            </div>
+
+            <label class="cat-label it-label-space">BỮA ĂN</label>
+
+            <div class="it-meals">
+                <label>
+                    <input type="checkbox" name="sang" value="true"
+                           @(sang ? "checked" : "") /> Sáng
+                </label>
+
+                <label>
+                    <input type="checkbox" name="trua" value="true"
+                           @(trua ? "checked" : "") /> Trưa
+                </label>
+
+                <label>
+                    <input type="checkbox" name="toi" value="true"
+                           @(toi ? "checked" : "") /> Tối
+                </label>
+            </div>
+
+            <label class="cat-label it-label-space">
+                NỘI DUNG CHI TIẾT
+            </label>
+
+            @Html.TextAreaFor(m => m.Description, 4, 20,
+                     new { @class = "form-control", placeholder = "Nhập nội dung lịch trình..." })
+
+            <div class="it-form-actions">
+                <button type="submit" class="cat-btn cat-btn-save">
+                    Cập nhật
+                </button>
+
+                @Html.ActionLink("Hủy", "Manage",
+                         new { id = Model.TourId },
+                         new { @class = "cat-btn cat-btn-back" })
+            </div>
+        }
+    </div>
+
+    <!-- BẢNG BÊN PHẢI: DANH SÁCH CÁC NGÀY -->
+    <div class="cat-box cat-pad it-list-box">
+
+        <h4 class="it-list-title">
+            CÁC NGÀY CỦA TOUR
+        </h4>
+
+       @if (danhSachNgay != null && danhSachNgay.Any())
+        {
+            foreach (var ngay in danhSachNgay.OrderBy(x => x.DayNumber))
+            {
+                bool dangSua = ngay.ItineraryId == Model.ItineraryId;
+
+                @Html.ActionLink(
+                         "Ngày " + ngay.DayNumber + " - " + ngay.Title
+                         + (dangSua ? " (Đang sửa)" : ""),
+                         "Edit",
+                         new { id = ngay.ItineraryId },
+                         new { @class = "it-day-item " + (dangSua ? "it-active" : "") }
+                     )
+            }
+        }
+        else
+        {
+            <p class="it-empty">Chưa có danh sách lịch trình.</p>
+        }
+
+    </div>
+
+</div>

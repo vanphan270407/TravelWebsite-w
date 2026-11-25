@@ -1,0 +1,90 @@
+﻿@model TravelWebsite.Models.Category
+
+@{
+    ViewBag.Title = "Sửa danh mục";
+    string oldName = ViewBag.OldName as string ?? Model.Name;
+
+    string region = "Khác";
+    string css = "cat-other";
+    if (oldName.StartsWith("Miền Bắc")) { region = "Bắc"; css = "cat-bac"; }
+    else if (oldName.StartsWith("Miền Trung")) { region = "Trung"; css = "cat-trung"; }
+    else if (oldName.StartsWith("Miền Nam")) { region = "Nam"; css = "cat-nam"; }
+}
+
+<link rel="stylesheet" href="~/Content/Categories.css?v=6" />
+
+<div class="cat-center">
+    <div class="cat-center-inner">
+
+        <div class="cat-head">
+            <div>
+                <h2>SỬA DANH MỤC</h2>
+                <div class="cat-sub">Mã danh mục: @Model.CategoryId</div>
+            </div>
+            @Html.ActionLink("← Quay lại danh sách", "Index", null, new { @class = "cat-btn cat-btn-outline" })
+        </div>
+
+       @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.CategoryId)
+
+            <div class="cat-create-grid">
+
+                <div class="cat-box cat-pad cat-col">
+                    <label class="cat-label">TÊN DANH MỤC</label>
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "catName", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Name)
+
+                    <div class="cat-hint">
+                        Bắt đầu bằng Miền Bắc, Miền Trung hoặc Miền Nam để lên biểu đồ.
+                    </div>
+
+                    <div class="cat-actions">
+                        <button type="submit" class="cat-btn cat-btn-save">Cập nhật</button>
+                        @Html.ActionLink("Hủy", "Index", null, new { @class = "cat-btn cat-btn-back" })
+                    </div>
+                </div>
+
+                <div class="cat-box cat-pad">
+                    <label class="cat-label">TÊN HIỆN TẠI</label>
+                    <div class="cat-preview-row">
+                        <span class="cat-preview-name">@oldName</span>
+                        <span class="cat-tag @css">@region</span>
+                    </div>
+
+                    <label class="cat-label cat-label-gap">SAU KHI SỬA</label>
+                    <div class="cat-preview-row">
+                        <span id="pvName" class="cat-preview-name">@Model.Name</span>
+                        <span id="pvTag" class="cat-tag cat-other">Khác</span>
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById('catName');
+        var pvName = document.getElementById('pvName');
+        var pvTag = document.getElementById('pvTag');
+
+        function refresh() {
+            var name = input.value.trim();
+            var region = 'Khác', css = 'cat-other';
+            if (name.indexOf('Miền Bắc') === 0) { region = 'Bắc'; css = 'cat-bac'; }
+            else if (name.indexOf('Miền Trung') === 0) { region = 'Trung'; css = 'cat-trung'; }
+            else if (name.indexOf('Miền Nam') === 0) { region = 'Nam'; css = 'cat-nam'; }
+
+            pvName.textContent = name || '(chưa nhập tên)';
+            pvTag.textContent = region;
+            pvTag.className = 'cat-tag ' + css;
+        }
+
+        input.addEventListener('input', refresh);
+        refresh();
+    })();
+</script>

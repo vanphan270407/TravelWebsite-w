@@ -19,6 +19,10 @@ namespace TravelWebsite.Models
         {
             this.ActivityLogs = new HashSet<ActivityLog>();
             this.Bookings = new HashSet<Booking>();
+            this.BusBookings = new HashSet<BusBooking>();
+            this.FlightBookings = new HashSet<FlightBooking>();
+            this.HotelBookings = new HashSet<HotelBooking>();
+            this.PaymentTransactions = new HashSet<PaymentTransaction>();
             this.Reviews = new HashSet<Review>();
         }
     
@@ -32,6 +36,14 @@ namespace TravelWebsite.Models
         public virtual ICollection<ActivityLog> ActivityLogs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booking> Bookings { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<BusBooking> BusBookings { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<FlightBooking> FlightBookings { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<HotelBooking> HotelBookings { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PaymentTransaction> PaymentTransactions { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Review> Reviews { get; set; }
     }

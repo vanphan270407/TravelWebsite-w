@@ -1,19 +1,57 @@
 ﻿@{
-    ViewBag.Title = "Contact";
+    ViewBag.Title = "Liên Hệ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <address>
-        One Microsoft Way<br />
-        Redmond, WA 98052-6399<br />
-        <abbr title="Phone">P:</abbr>
-        425.555.0100
-    </address>
+<div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+    <div class="row">
+        <!-- Cột thông tin liên hệ -->
+        <div class="col-md-6">
+            <h2 style="font-weight: 700; color: #1a7f83;">Liên Hệ Với Chúng Tôi</h2>
+            <p style="font-size: 16px; color: #555; margin-bottom: 30px;">
+                Nếu bạn có bất kỳ câu hỏi nào về tour du lịch, khách sạn hay dịch vụ, hãy liên hệ với <strong>Trippio</strong>. Đội ngũ của chúng tôi luôn sẵn sàng hỗ trợ bạn!
+            </p>
 
-    <address>
-        <strong>Support:</strong>   <a href="mailto:Support@example.com">Support@example.com</a><br />
-        <strong>Marketing:</strong> <a href="mailto:Marketing@example.com">Marketing@example.com</a>
-    </address>
-</main>
+            <div class="contact-info" style="font-size: 16px;">
+                <p>
+                    <i class="fas fa-map-marker-alt" style="color: #1a7f83; width: 25px;"></i>
+                    <strong>Địa chỉ:</strong> 888 Lê Quang Đạo, Trung Chánh, Hóc Môn, TP. Hồ Chí Minh
+                </p>
+                <p>
+                    <i class="fas fa-phone-alt" style="color: #1a7f83; width: 25px;"></i>
+                    <strong>Hotline:</strong> 1900 1234
+                </p>
+                <p>
+                    <i class="fas fa-envelope" style="color: #1a7f83; width: 25px;"></i>
+                    <strong>Email:</strong> <a href="mailto:hotro@trippio.vn" style="color: #1a7f83;">hotro@trippio.vn</a>
+                </p>
+                <p>
+                    <i class="fas fa-clock" style="color: #1a7f83; width: 25px;"></i>
+                    <strong>Giờ làm việc:</strong> Thứ 2 - Thứ 7: 8:00 - 18:00
+                </p>
+            </div>
+        </div>
+
+        <!-- Cột form gửi tin nhắn (Tùy chọn) -->
+        <div class="col-md-6">
+            <div class="card shadow border-0" style="background: #fff; padding: 30px; border-radius: 15px;">
+                <h4 style="color: #12303a; font-weight: 700; margin-bottom: 20px;">Gửi Tin Nhắn</h4>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Họ và Tên</label>
+                        <input type="text" class="form-control" placeholder="Nhập tên của bạn..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Nhập email..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nội dung</label>
+                        <textarea class="form-control" rows="4" placeholder="Bạn cần hỗ trợ gì?"></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100" style="background-color: #1a7f83; border: none; padding: 10px;">Gửi Yêu Cầu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
