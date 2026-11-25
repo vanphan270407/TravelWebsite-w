@@ -22,15 +22,6 @@
 
 @* Phần lịch trình sẽ thêm ở đây sau *@
 
-@if (Model.Status == "Pending")
-{
-    using (Html.BeginForm("Pay", "Payment", FormMethod.Post, new { @class = "mb-3" }))
-    {
-        <input type="hidden" name="orderType" value="Tour" />
-        <input type="hidden" name="orderId" value="@Model.BookingId" />
-        <button type="submit" class="btn btn-success">Thanh toán VNPay</button>
-    }
-}
 
 <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại danh sách</a>
 

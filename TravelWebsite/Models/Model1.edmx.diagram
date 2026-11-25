@@ -38,6 +38,8 @@
         <AssociationConnector Association="TravelWebsiteModel.FK_Review_User" ManuallyRouted="false" />
         <AssociationConnector Association="TravelWebsiteModel.FK_ReviewImage_Review" ManuallyRouted="false" />
         <AssociationConnector Association="TravelWebsiteModel.FK_TourItinerary_Tour" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="TravelWebsiteModel.TourImage" Width="1.5" PointX="3" PointY="24.625" />
+        <AssociationConnector Association="TravelWebsiteModel.FK_TourImage_Tour" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

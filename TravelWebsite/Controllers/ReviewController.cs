@@ -55,6 +55,7 @@ namespace TravelWebsite.Controllers
 
             var tour = db.Tours
                 .Include(t => t.Reviews.Select(r => r.User))
+                .Include(t => t.Reviews.Select(r => r.ReviewImages))
                 .FirstOrDefault(t => t.TourId == id.Value);
 
             if (tour == null)
@@ -117,6 +118,7 @@ namespace TravelWebsite.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(ReviewCreateViewModel model)
         {
+            // 1. Kiểm tra đăng nhập
             if (Session["UserId"] == null)
             {
                 TempData["Message"] = "Bạn chưa đăng nhập. Vui lòng đăng nhập để đánh giá tour.";
@@ -124,55 +126,45 @@ namespace TravelWebsite.Controllers
             }
 
             var tour = db.Tours.FirstOrDefault(t => t.TourId == model.TourId);
-
             if (tour == null)
             {
                 return HttpNotFound();
             }
 
-            model.TourName = tour.TourName;
-
             int userId = Convert.ToInt32(Session["UserId"]);
-
             var user = db.Users.FirstOrDefault(u => u.UserId == userId);
-
             if (user == null)
             {
                 return HttpNotFound();
             }
 
+            // Gán lại tên để hiển thị nếu có lỗi
+            model.TourName = tour.TourName;
             model.CustomerName = user.FullName;
 
+            // 2. Kiểm tra dữ liệu nhập (Validation)
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
-            // Kiểm tra đã đánh giá chưa
-            bool alreadyReviewed = db.Reviews.Any(r =>
-                r.UserId == userId &&
-                r.TourId == model.TourId);
-
+            // 3. Kiểm tra đã đánh giá chưa
+            bool alreadyReviewed = db.Reviews.Any(r => r.UserId == userId && r.TourId == model.TourId);
             if (alreadyReviewed)
             {
                 ModelState.AddModelError("", "Bạn đã đánh giá tour này rồi.");
                 return View(model);
             }
 
-            // Kiểm tra đã thanh toán tour chưa
-            bool hasPaidBooking = db.Bookings.Any(b =>
-                b.UserId == userId &&
-                b.TourId == model.TourId &&
-                b.Status == "Paid");
-
+            // 4. Kiểm tra đã thanh toán tour chưa
+            bool hasPaidBooking = db.Bookings.Any(b => b.UserId == userId && b.TourId == model.TourId && b.Status == "Paid");
             if (!hasPaidBooking)
             {
-                ModelState.AddModelError("",
-                    "Bạn cần đặt và thanh toán tour trước khi đánh giá.");
-
+                ModelState.AddModelError("", "Bạn cần đặt và thanh toán tour trước khi đánh giá.");
                 return View(model);
             }
 
+            // 5. Lưu Review vào Database trước (để lấy ReviewId)
             Review review = new Review
             {
                 UserId = userId,
@@ -183,8 +175,48 @@ namespace TravelWebsite.Controllers
             };
 
             db.Reviews.Add(review);
-            db.SaveChanges();
+            db.SaveChanges(); // Lưu để có ReviewId
 
+            // 6. XỬ LÝ UPLOAD ẢNH (Nếu có)
+            if (model.Images != null && model.Images.Length > 0)
+            {
+                int count = 0; // Giới hạn số lượng ảnh upload
+                foreach (var file in model.Images)
+                {
+                    if (count >= 3) break; // Chỉ lấy tối đa 3 ảnh
+
+                    if (file != null && file.ContentLength > 0)
+                    {
+                        // Tạo tên file duy nhất để tránh trùng lặp
+                        string fileName = System.IO.Path.GetFileName(file.FileName);
+                        string uniqueName = Guid.NewGuid().ToString() + "_" + fileName;
+
+                        // Đường dẫn thư mục lưu ảnh
+                        string folderPath = Server.MapPath("~/Content/Images/Reviews");
+                        if (!System.IO.Directory.Exists(folderPath))
+                        {
+                            System.IO.Directory.CreateDirectory(folderPath);
+                        }
+
+                        string fullPath = System.IO.Path.Combine(folderPath, uniqueName);
+
+                        // Lưu file vào ổ cứng
+                        file.SaveAs(fullPath);
+
+                        // Lưu đường dẫn vào Database (bảng ReviewImage)
+                        var reviewImage = new ReviewImage
+                        {
+                            ReviewId = review.ReviewId,
+                            ImagePath = "/Content/Images/Reviews/" + uniqueName
+                        };
+                        db.ReviewImages.Add(reviewImage);
+                    }
+                    count++;
+                }
+                db.SaveChanges(); // Lưu thông tin ảnh
+            }
+
+            // Chuyển hướng về trang chi tiết tour
             return RedirectToAction("Details", new { id = model.TourId });
         }
     }

@@ -17,6 +17,7 @@
     if (List_Img.Count > 0)
     {
         mainImage = List_Img[0].ImagePath;
+       
     }
 
 }
@@ -30,11 +31,14 @@
             @if (List_Img.Count > 0)
             {
                 <!-- [ĐÃ THAY ĐỔI 3] Ảnh lớn -->
+
+                <!-- Ảnh lớn -->
                 <div class="tour-main-image">
                     <img id="mainTourImg"
+                         class="img-fluid"
                          src="@Url.Content(mainImage)"
                          alt="@Model.TourName"
-                         onclick="changeTourImage(this)" />
+                         style="width: 100%; height: auto; object-fit: cover; border-radius: 10px;" />
                 </div>
 
                 <!-- [ĐÃ THAY ĐỔI 4] Danh sách tối đa 5 ảnh nhỏ -->
@@ -67,7 +71,7 @@
 
             <p class="tour-short-desc">@Model.Description</p>
             <!--Nút đặt tour: chuyển tới trang đặt tour-->
-            <a href="#booking-section" class="btn-book-now">Đặt Tour Ngay</a>
+            <a href="@Url.Action("Create", "Bookings", new { tourId = Model.TourId })" class="btn-book-now">Đặt Tour Ngay</a>
         </div>
     </div>
 </div>

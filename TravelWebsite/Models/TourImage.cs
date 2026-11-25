@@ -16,6 +16,8 @@ namespace TravelWebsite.Models
     {
         public int ImageId { get; set; }
         public int TourId { get; set; }
+        public string ImageUrl { get; set; }
+        public Nullable<bool> IsMain { get; set; }
         public string ImagePath { get; set; }
     
         public virtual Tour Tour { get; set; }

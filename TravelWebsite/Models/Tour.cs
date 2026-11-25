@@ -20,6 +20,7 @@ namespace TravelWebsite.Models
             this.Bookings = new HashSet<Booking>();
             this.Reviews = new HashSet<Review>();
             this.TourItineraries = new HashSet<TourItinerary>();
+            this.TourImages = new HashSet<TourImage>();
         }
     
         public int TourId { get; set; }
@@ -28,6 +29,8 @@ namespace TravelWebsite.Models
         public decimal Price { get; set; }
         public string Description { get; set; }
         public string Duration { get; set; }
+        public Nullable<int> DurationDays { get; set; }
+        public Nullable<int> DurationNights { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booking> Bookings { get; set; }
@@ -36,5 +39,7 @@ namespace TravelWebsite.Models
         public virtual ICollection<Review> Reviews { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TourItinerary> TourItineraries { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TourImage> TourImages { get; set; }
     }
 }

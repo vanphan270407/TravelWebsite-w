@@ -21,23 +21,29 @@
         <div class="Tour_noibat">
             @foreach (var tour in (IEnumerable<TravelWebsite.Models.Tour>)ViewBag.MienBac)
             {
-                var anhDaiDien = tour.TourImages?.FirstOrDefault();
                 <div class="TOUR-NB">
-                    @if (anhDaiDien != null)
-                    {
-                        <img src="@Url.Content(anhDaiDien.ImagePath)" alt="@tour.TourName" />
+                    @{
+                        var defaultImage = Url.Content("~/Content/Images/default.jpg");
+
+                        var anhDaiDien = tour.TourImages?
+                            .FirstOrDefault(i => !string.IsNullOrEmpty(i.ImagePath));
+
+                        var imagePath = anhDaiDien != null
+                            ? Url.Content(anhDaiDien.ImagePath)
+                            : defaultImage;
                     }
-                <div class="ndung_tour">
-                    <h3>@tour.TourName</h3>
-                    <p><strong>Thời gian:</strong> @tour.DurationDays Ngày @tour.DurationNights Đêm</p>
-                    <p><strong>Giá:</strong> @string.Format("{0:N0}", tour.Price)</p>
-                    <!-- NÚT XEM CHI TIẾT -->
-                    <div class="btn_xemDetails">
-                        <a href="@Url.Action("Details", "Tour", new { id = tour.TourId })">
-                            Xem chi tiết
-                        </a>
+                    <img src="@imagePath" alt="@tour.TourName" />
+                    <div class="ndung_tour">
+                        <h3>@tour.TourName</h3>
+                        <p><strong>Thời gian:</strong> @tour.DurationDays Ngày @tour.DurationNights Đêm</p>
+                        <p><strong>Giá:</strong> @string.Format("{0:N0}", tour.Price)</p>
+                        <!-- NÚT XEM CHI TIẾT -->
+                        <div class="btn_xemDetails">
+                            <a href="@Url.Action("Details", "Tour", new { id = tour.TourId })">
+                                Xem chi tiết
+                            </a>
+                        </div>
                     </div>
-                </div>
                 </div>
             }
         </div>

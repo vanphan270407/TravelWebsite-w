@@ -38,7 +38,14 @@ namespace TravelWebsite.Controllers
         [HttpPost]
         public ActionResult Create(Booking booking)
         {
-            // Kiểm tra ngày về phải sau ngày đi
+            // 1. Kiểm tra xem người dùng đã đăng nhập chưa
+            if (Session["UserId"] == null)
+            {
+                // Nếu chưa đăng nhập, chuyển hướng sang trang Login
+                return RedirectToAction("Login", "Auth");
+            }
+
+            // 2. Kiểm tra ngày về phải sau ngày đi
             if (booking.ReturnDate < booking.DepartureDate)
             {
                 ModelState.AddModelError("", "Ngày về phải sau ngày đi");
@@ -46,13 +53,16 @@ namespace TravelWebsite.Controllers
                 return View(booking);
             }
 
-            // Lấy tour ra để tính tiền
+            // 3. Lấy tour ra để tính tiền
             var tour = db.Tours.Find(booking.TourId);
 
+            // 4. GÁN CÁC THÔNG TIN CÒN THIẾU (Quan trọng)
+            booking.UserId = Convert.ToInt32(Session["UserId"]); // <-- Gán UserId từ Session
             booking.BookingDate = DateTime.Now;                                   // ngày đặt vé
             booking.TotalAmount = Convert.ToDecimal(tour.Price) * booking.NumberOfPeople;  // tổng tiền
             booking.Status = "Pending";                                           // chờ xác nhận
 
+            // 5. Lưu vào Database
             db.Bookings.Add(booking);
             db.SaveChanges();
 

@@ -2,13 +2,13 @@
 <html lang="vi">
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/style.css?v=111" rel="stylesheet" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewBag.Title - TravelWebsite</title>
+    <title>@ViewBag.Title - TRIPPIO</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css?v=111" rel="stylesheet" />
 
     <style>
         body {
@@ -92,9 +92,10 @@
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")">Trang chủ</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Tours")">Tour</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Bookings")">Đặt tour</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")">Trang chủ</a></li>                
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Tour")">Tour</a>
+                    </li>
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Hotels")">Khách sạn</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Phương tiện</a>
@@ -159,7 +160,7 @@
 
     <footer>
         <div class="container d-flex justify-content-between flex-wrap">
-            <div>&copy; @DateTime.Now.Year TravelWebsite. Khám phá Việt Nam từ Bắc vào Nam.</div>
+            <div>&copy; @DateTime.Now.Year TRIPPIO. Khám phá Việt Nam từ Bắc vào Nam.</div>
             <div>
                 <a href="@Url.Action("Index", "Tours")">Tour</a> ·
                 <a href="@Url.Action("Contact", "Home")">Liên hệ</a>

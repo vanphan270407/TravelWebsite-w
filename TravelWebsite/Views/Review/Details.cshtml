@@ -132,12 +132,16 @@
                             @review.Comment
                         </p>
 
-                        <p class="customer-review-date">
-                            @if (review.CreatedAt.HasValue)
-                            {
-                                @review.CreatedAt.Value.ToString("dd/MM/yyyy")
-                            }
-                        </p>
+                        <!-- Thêm đoạn này để hiển thị ảnh -->
+                        @if (review.ReviewImages != null && review.ReviewImages.Any())
+                        {
+                            <div class="review-images">
+                                @foreach (var image in review.ReviewImages)
+                                {
+                                    <img src="@Url.Content(image.ImagePath)" alt="Ảnh đánh giá" loading="lazy" />
+                                }
+                            </div>
+                        }
 
                     </div>
                 }
@@ -363,4 +367,20 @@
             background: #f5f8f8;
             border-radius: 8px;
         }
+
+        .review-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+            .review-images img {
+                width: 100px;
+                height: 100px;
+                object-fit: cover;
+                border-radius: 7px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+
     </style>

@@ -144,6 +144,7 @@
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Controllers\ItinerariesController.cs" />
+    <Compile Include="Controllers\TourController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -208,6 +209,9 @@
     <Compile Include="Models\Tour.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TourImage.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\TourItinerary.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -239,13 +243,59 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Images\BienMyAn_DN.jpg" />
+    <Content Include="Content\Images\BienNonNuoc_DN.jpg" />
+    <Content Include="Content\Images\Bien_NhaTrang1.jpg" />
+    <Content Include="Content\Images\Bien_NhaTrang2.jpg" />
+    <Content Include="Content\Images\Bien_PhanThiet1.jpg" />
+    <Content Include="Content\Images\Bien_PhanThiet2.jpg" />
+    <Content Include="Content\Images\CanTho1.jpg" />
+    <Content Include="Content\Images\CanTho2.jpg" />
+    <Content Include="Content\Images\cat-ba1.jpg" />
+    <Content Include="Content\Images\cat-ba2.jpg" />
+    <Content Include="Content\Images\cdhoian5-17581621538711341831070.jpeg" />
+    <Content Include="Content\Images\ConDao1.jpg" />
+    <Content Include="Content\Images\ConDao2.jpeg" />
+    <Content Include="Content\Images\DaLat1.jpg" />
+    <Content Include="Content\Images\Dalat2.png" />
+    <Content Include="Content\Images\DANAG1.jpg" />
+    <Content Include="Content\Images\DANAG2.jpg" />
+    <Content Include="Content\Images\default.jpg" />
+    <Content Include="Content\Images\DongThap.jpg" />
+    <Content Include="Content\Images\DongThap1.jpg" />
+    <Content Include="Content\Images\ha-giang-2.jpg" />
+    <Content Include="Content\Images\HaGiang1.jpg" />
+    <Content Include="Content\Images\HALONG1.jpg" />
+    <Content Include="Content\Images\HALONG2.jpg" />
+    <Content Include="Content\Images\Hanoi1.jpg" />
+    <Content Include="Content\Images\Hanoi2.jpg" />
+    <Content Include="Content\Images\Hue1.jpg" />
+    <Content Include="Content\Images\hue2.jpg" />
+    <Content Include="Content\Images\images.jpg" />
+    <Content Include="Content\Images\KonTum1.jpg" />
+    <Content Include="Content\Images\KONTUM2.jpg" />
+    <Content Include="Content\Images\MOCCHAU2.jpg" />
+    <Content Include="Content\Images\NinhBinh2.jpg" />
+    <Content Include="Content\Images\Nui_Baden2.jpg" />
+    <Content Include="Content\Images\Nui_ThiVai.jpg" />
+    <Content Include="Content\Images\PhuQuoc1.png" />
+    <Content Include="Content\Images\PhuQuoc2.jpg" />
+    <Content Include="Content\Images\SAMSON1.png" />
+    <Content Include="Content\Images\SAMSON2.jpeg" />
+    <Content Include="Content\Images\SAPA2.jpg" />
+    <Content Include="Content\Images\SAPA3.jpg" />
+    <Content Include="Content\Images\VTau2.jpg" />
     <Content Include="Content\style.css" />
     <Content Include="Content\Categories.css" />
     <Content Include="Content\Itinerary.css" />
+    <Content Include="Content\StyleIndex.css" />
+    <Content Include="Content\StyleRegion.css" />
+    <Content Include="Content\StyleTourTragItems.css" />
+    <Content Include="Content\Style_Details.css" />
+    <Content Include="Database_Update_tour\SQLQuery2.sql" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="Images\images.jpg" />
     <Content Include="Models\Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -269,6 +319,24 @@
     <Content Include="Models\Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </Content>
+    <Content Include="Content\Images\BACNINH1.jpg" />
+    <Content Include="Content\Images\bacninh2.jpg" />
+    <Content Include="Content\Images\CanTho1.webp" />
+    <Content Include="Content\Images\DaLat1.webp" />
+    <Content Include="Content\Images\HaGiang1.webp" />
+    <Content Include="Content\Images\MOCCHAU1.jpg" />
+    <Content Include="Content\Images\NinhBinh1.jpg" />
+    <Content Include="Content\Images\Nui_BaDen.jpg" />
+    <Content Include="Content\Images\Nui_ThiVai1.jpg" />
+    <Content Include="Content\Images\SAPA1.jpg" />
+    <Content Include="Content\Images\VTau1.jpg" />
+    <Content Include="Content\Images\VTau1.webp" />
+    <Content Include="Content\Images\SAPA1.webp" />
+    <Content Include="Content\Images\Nui_ThiVai1.webp" />
+    <Content Include="Content\Images\Nui_BaDen.webp" />
+    <Content Include="Content\Images\NinhBinh1.webp" />
+    <Content Include="Content\Images\MOCCHAU1.webp" />
+    <Content Include="Content\Images\BACNINH1.webp" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\Chart.min.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
@@ -281,6 +349,9 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\Script_Back.js" />
+    <Content Include="Scripts\Script_Details.js" />
+    <Content Include="Script\home.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -327,6 +398,12 @@
     <Content Include="Views\Payment\CheckoutMany.cshtml" />
     <Content Include="Views\Payment\ResultMany.cshtml" />
     <Content Include="Views\Auth\ThongTinCaNhan.cshtml" />
+    <Content Include="Views\Shared\_Layout_Details.cshtml" />
+    <Content Include="Views\Shared\tour_TrangItems.cshtml" />
+    <Content Include="Views\Tour\Details.cshtml" />
+    <Content Include="Views\Tour\Index.cshtml" />
+    <Content Include="Views\Tour\Region.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

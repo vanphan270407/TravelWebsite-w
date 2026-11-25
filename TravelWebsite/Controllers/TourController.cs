@@ -11,7 +11,6 @@ namespace TravelWebsite.Controllers
     public class TourController : Controller
     {
         TravelWebsiteEntities database = new TravelWebsiteEntities();
-        //Dữ liệu giả, nào làm sửa lại
 
         // GET: Tour
         public ActionResult Index()

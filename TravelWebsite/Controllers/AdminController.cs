@@ -22,16 +22,32 @@ namespace TravelWebsite.Controllers
            ViewBag.TotalTours = db.Tours.Count();
            ViewBag.TotalUsers = db.Users.Count();
            ViewBag.TotalBookings = db.Bookings.Count();
-            // Biểu đồ cột: số tour của từng danh mục
-            var labels = new List<string>();
-            var values = new List<int>();
-            foreach (var c in categories)
-            {
-                labels.Add(c.Name);
-                values.Add(tours.Count(t => t.CategoryId == c.CategoryId));
-            }
-            ViewBag.ChartLabels = labels;
-            ViewBag.ChartValues = values;
+
+            // Biểu đồ cột: số tour theo danh mục
+            // Gộp các danh mục trùng tên
+
+            var chartData = categories
+                .GroupBy(c => (c.Name ?? "").Trim(),
+                         StringComparer.OrdinalIgnoreCase)
+                .Select(g => new
+                {
+                    Name = g.Key,
+
+                    TotalTours = g.Sum(c =>
+                        tours.Count(t => t.CategoryId == c.CategoryId)
+                    )
+                })
+                .OrderBy(x => x.Name)
+                .ToList();
+
+            ViewBag.ChartLabels = chartData
+                .Select(x => x.Name)
+                .ToList();
+
+            ViewBag.ChartValues = chartData
+                .Select(x => x.TotalTours)
+                .ToList();
+
             // Đếm số đơn đặt của từng miền
             int bac = 0, trung = 0, nam = 0;
             foreach (var b in bookings)

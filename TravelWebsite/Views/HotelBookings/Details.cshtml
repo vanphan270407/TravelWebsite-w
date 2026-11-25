@@ -24,14 +24,5 @@
     <tr><th>Ghi chú</th><td>@Model.Note</td></tr>
 </table>
 
-@if (Model.Status == "Pending")
-{
-    using (Html.BeginForm("Pay", "Payment", FormMethod.Post, new { @class = "mb-3" }))
-    {
-        <input type="hidden" name="orderType" value="Hotel" />
-        <input type="hidden" name="orderId" value="@Model.HotelBookingId" />
-        <button type="submit" class="btn btn-success">Thanh toán VNPay</button>
-    }
-}
 
 <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại danh sách</a>

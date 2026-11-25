@@ -16,44 +16,45 @@
 
         @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-        @using (Html.BeginForm("Create", "Review", FormMethod.Post))
+        @using (Html.BeginForm("Create", "Review", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             @Html.AntiForgeryToken()
 
             @Html.HiddenFor(m => m.TourId)
 
-    <div class="review-form-group">
+            <div class="review-form-group">
 
-        <label>Đánh giá của bạn:</label>
-        <div class="form-group">
-            @Html.LabelFor(m => m.CustomerName, "Tên khách hàng")
+                <label>Đánh giá của bạn:</label>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.CustomerName, "Tên khách hàng")
 
-            @Html.TextBoxFor(m => m.CustomerName, new
-            {
-                @class = "form-control",
-                @readonly = "readonly"
-            })
-        </div>
-        <div>
-            <label>Chọn số sao:</label>
+                    @Html.TextBoxFor(m => m.CustomerName, new
+                    {
+                        @class = "form-control",
+                        @readonly = "readonly"
+                    })
+                </div>
+                <div>
+                    <label>Chọn số sao:</label>
 
-            <div id="starRating">
-                @for (int i = 1; i <= 5; i++)
-                {
-                    <span class="star" data-value="@i">★</span>
-                }
+                    <div id="starRating">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <span class="star" data-value="@i">★</span>
+                        }
+                    </div>
+
+                    @Html.HiddenFor(m => m.Rating, new { id = "Rating" })
+
+                    @Html.ValidationMessageFor(
+                                m => m.Rating,
+                                "",
+                                new { @class = "text-danger" }
+                            )
+                </div>
+
+
             </div>
-
-            @Html.HiddenFor(m => m.Rating, new { id = "Rating" })
-
-            @Html.ValidationMessageFor(
-                        m => m.Rating,
-                        "",
-                        new { @class = "text-danger" }
-                    )
-        </div>
-
-    </div>
 
             <div class="review-form-group">
 
@@ -74,6 +75,13 @@
                                     )
 
             </div>
+            <div class="review-form-group">
+                <label>Hình ảnh chuyến đi (tối đa 3 ảnh):</label>
+                <div class="review-upload">
+                    <input type="file" name="Images" accept=".jpg,.jpeg,.png" multiple id="Images" class="review-file-input" />
+                    <small>Chọn tối đa 3 ảnh, định dạng JPG, JPEG hoặc PNG.</small>
+                </div>
+            </div>
 
             <button type="submit" class="btn-submit-review">
                 Gửi đánh giá
@@ -81,6 +89,9 @@
         }
 
     </div>
+    
+
+
 
 </div>
 
@@ -266,6 +277,21 @@
         border-radius: 7px;
         padding: 12px 15px;
         margin-bottom: 18px;
+    }
+
+    .review-file-input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d5e0e2;
+        border-radius: 7px;
+        background: #f8f9fa;
+    }
+
+    .review-form-group small {
+        display: block;
+        margin-top: 8px;
+        color: #888;
+        font-size: 13px;
     }
 
 </style>

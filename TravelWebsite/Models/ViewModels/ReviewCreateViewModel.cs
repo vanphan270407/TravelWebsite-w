@@ -8,6 +8,7 @@ namespace TravelWebsite.Models.ViewModels
 {
     public class ReviewCreateViewModel
     {
+        public HttpPostedFileBase[] Images { get; set; }
         public int TourId { get; set; }
 
         public string TourName { get; set; }

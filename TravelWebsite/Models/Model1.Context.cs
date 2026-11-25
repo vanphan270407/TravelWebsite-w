@@ -42,5 +42,6 @@ namespace TravelWebsite.Models
         public virtual DbSet<Tour> Tours { get; set; }
         public virtual DbSet<TourItinerary> TourItineraries { get; set; }
         public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<TourImage> TourImages { get; set; }
     }
 }
