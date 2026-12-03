@@ -32,7 +32,7 @@
     width: 100%;
 }
 .TOUR-NB {
-    position: relative; /*làm gốc tọa độ*/
+    position: relative;
     border-radius: 8px;
     overflow: hidden;
     width: 350px;

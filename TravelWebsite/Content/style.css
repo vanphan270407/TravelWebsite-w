@@ -7,13 +7,12 @@
     
 
 
-/* Hero Section (Ảnh nền) */
 .hero-section {
     position: relative;
     background-image: url('/Content/Images/default.jpg');
     background-size: cover;
     background-position: center;
-    height: 600px; /* Chiều cao tùy chỉnh */
+    height: 600px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -31,7 +30,6 @@
     text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
 }
 
-/*  Search Box (Khung trắng nổi) */
 .search-container {
     position: relative;
     background: white;
@@ -42,7 +40,6 @@
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
-/* Tabs phía trên */
 .search-tabs {
     display: flex;
     gap: 10px;
@@ -67,19 +64,16 @@
         border-color: #1a7f83;
     }
 
-    /* Hiệu ứng khi rê chuột vào nút */
     .tab-btn:hover {
         transform: translateY(-3px); /* Nhảy lên 3 pixel */
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Đổ bóng nhẹ */
         transition: all 0.3s ease; /* Tạo hiệu ứng mượt mà */
     }
 
-/* Đảm bảo nút có transition mặc định để khi bỏ chuột ra nó cũng mượt */
 .tab-btn {
     transition: all 0.2s ease;
 }
 
-/* Form nhập liệu */
 .search-form-body {
     display: flex;
     flex-direction: column;
@@ -122,7 +116,6 @@
         width: 100%;
     }
 
-/* Nút tìm kiếm */
 .btn-search {
     background-color: #1a7f83;
     color: white;
@@ -135,14 +128,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 100%; /* Để nút cao bằng input */
+    height: 100%; 
 }
 
     .btn-search:hover {
         background-color: #136164;
     }
 
-/*  Tags gợi ý */
 .suggest-tags {
     margin-top: 20px;
     display: flex;
@@ -155,25 +147,24 @@
 
 .tag {
     background-color: #1a7f83; 
-    color: white; /* Chữ màu trắng */
-    padding: 10px 20px; /* Khoảng cách cho giống nút tab */
-    border-radius: 25px; /* Bo góc tròn giống nút tab */
+    color: white; 
+    padding: 10px 20px;
+    border-radius: 25px; 
     font-size: 15px;
-    font-weight: 600; /* Chữ đậm hơn */
+    font-weight: 600;
     cursor: pointer;
-    border: 1px solid #1a7f83; /* Viền cùng màu nền */
+    border: 1px solid #1a7f83; 
     text-decoration: none !important;
     transition: all 0.3s;
     display: inline-block;
 }
 
     .tag:hover {
-        background-color: #136164; /* Màu đậm hơn khi di chuột */
+        background-color: #136164; 
         color: white;
         text-decoration: none !important;
     }
 
-/* --- CSS CHO USER PROFILE --- */
 .user-profile {
     cursor: pointer;
     padding: 5px 10px;
@@ -182,7 +173,7 @@
 }
 
     .user-profile:hover {
-        background-color: #f8f9fa; /* Hiệu ứng hover nhẹ */
+        background-color: #f8f9fa; 
     }
 
 .user-name {
@@ -192,8 +183,8 @@
 .user-avatar {
     width: 40px;
     height: 40px;
-    background-color: #f1f3f4; /* Màu xám nhạt */
-    color: #5f6368; /* Màu chữ xám đậm */
+    background-color: #f1f3f4; 
+    color: #5f6368; 
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -202,9 +193,7 @@
     font-size: 16px;
 }
 
-/* --- GIAO DIỆN CHO ĐIỆN THOẠI (Màn hình nhỏ hơn 768px) --- */
 @media (max-width: 768px) {
-    /* Chỉnh lại Hero Banner */
     .hero-section {
         height: auto;
         padding-top: 50px;
@@ -212,18 +201,17 @@
     }
 
     .hero-content h1 {
-        font-size: 32px; /* Chữ nhỏ lại */
+        font-size: 32px; 
     }
 
-    /* Chỉnh lại Khung tìm kiếm */
     .search-container {
         width: 95%;
         padding: 15px;
     }
 
-    /* Các nút Tabs xếp dọc hoặc cuộn ngang */
+    
     .search-tabs {
-        justify-content: flex-start; /* Giữ tabs sát lề trái để vuốt */
+        justify-content: flex-start; 
         flex-wrap: nowrap;
         overflow-x: auto;
         padding-bottom: 10px;
@@ -236,23 +224,23 @@
         padding: 8px 12px;
     }
 
-    /* Phần Radio (Nước ngoài / Trong nước) */
+   
     .radio-group {
-        justify-content: center; /* Đưa vào giữa */
+        justify-content: center; 
         margin-bottom: 15px;
     }
 
-    /* Form nhập liệu xếp dọc thay vì nằm ngang */
+   
     .input-row {
         flex-direction: column;
-        gap: 12px; /* Khoảng cách giữa các ô */
+        gap: 12px; 
         width: 100%;
     }
 
     .input-box {
-        width: 100%; /* Ép các ô rộng bằng khung cha */
+        width: 100%; 
         box-sizing: border-box;
-        margin: 0; /* Xóa margin thừa nếu có */
+        margin: 0; 
     }
 
     .btn-search {
@@ -260,25 +248,21 @@
         justify-content: center;
         margin-top: 5px;
     }
-
-    /* Danh sách Tour xếp thành 1 cột */
-    .tour-card {
-        width: 100%; /* Mỗi tour chiếm 1 dòng */
-    }
 }
 
-/* --- CSS CHO DANH SÁCH TOUR --- */
+
 .tour-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Tự động chia cột */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 30px;
     margin-top: 20px;
 }
 
 .tour-card {
+    position: relative;
     background: #fff;
     border-radius: 12px;
-    overflow: hidden;
+    overflow: hidden; 
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
@@ -293,8 +277,34 @@
     .tour-card img {
         width: 100%;
         height: 220px;
-        object-fit: cover; /* Đảm bảo ảnh không bị méo */
+        object-fit: cover;
     }
+
+.tour-badge-container {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    z-index: 10 !important;
+}
+
+.tour-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.badge-standard {
+    background-color: #3498db !important; 
+}
+
+.badge-hot {
+    background-color: #e74c3c !important; 
+}
+
 
 .tour-info {
     padding: 20px;
@@ -309,35 +319,52 @@
         color: #333;
         margin-bottom: 10px;
         line-height: 1.4;
+        min-height: 50px; 
     }
 
-    .tour-info .price {
-        color: #e53e3e;
-        font-size: 20px;
-        font-weight: bold;
-        margin-bottom: 10px;
+.tour-meta-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+    .tour-meta-info i {
+        color: #1a7f83;
+        margin-right: 5px;
     }
 
-    .tour-info .category {
-        font-size: 14px;
-        color: #666;
-        margin-bottom: 20px;
-    }
+.tour-price-box {
+    margin-top: auto;
+    margin-bottom: 15px;
+}
 
-    .tour-info .btn-detail {
-        display: inline-block;
-        margin-top: auto; /* Đẩy nút xuống đáy thẻ */
-        text-align: center;
-        background-color: #1a7f83;
+.price-label {
+    font-size: 12px;
+    color: #888;
+}
+
+.tour-info .price {
+    color: #e53e3e;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.tour-info .btn-detail {
+    display: block;
+    text-align: center;
+    background-color: #1a7f83;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+    .tour-info .btn-detail:hover {
+        background-color: #136164;
         color: white;
-        padding: 10px 15px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: background 0.3s;
     }
-
-        .tour-info .btn-detail:hover {
-            background-color: #136164;
-            color: white;
-        }

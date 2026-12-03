@@ -1,7 +1,6 @@
 ﻿body {
 }
 
-/*Nút quay về back*/
 .btn-back-tour {
     display: inline-flex;
     align-items: center;
@@ -20,7 +19,7 @@
     .btn-back-tour:hover {
         background: rgba(255, 255, 255, 0.3);
         border-color: #ffffff;
-        transform: translateX(-4px); /* Hiệu ứng lùi nhẹ sang trái khi hover */
+        transform: translateX(-4px); 
     }
 /*. TỔNG THỂ TRANG DETAILS*/
 .tour-hero-wrapper {
@@ -31,7 +30,7 @@
     padding: 35px;
     border-radius: 20px;
     box-sizing: border-box;
-    background-color: #1e293b; /* Màu nền dự phòng tối */
+    background-color: #1e293b;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
 }
     .tour-hero-wrapper::before {
@@ -49,14 +48,13 @@
     }
 
 
-/*  2. KHUNG CHỨA 2 CỘT */
+
 
 .Detail_contain {
     position: relative;
     display: flex;
     gap: 35px;
     align-items: flex-start;
-    /* Hiệu ứng khung kính viền mảnh giống hình mẫu */
     background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -66,8 +64,6 @@
 }
 
 
-/*
- 3. CỘT TRÁI - HÌNH ẢNH */
 
 .Image_details {
     width: 55%;
@@ -75,7 +71,6 @@
 }
 
 
-/* Ảnh lớn */
 
 .tour-main-image {
     width: 100%;
@@ -92,7 +87,6 @@
     }
 
 
-/* Hàng ảnh nhỏ */
 
 .tour-thumbnails {
     display: flex;
@@ -118,7 +112,6 @@
 }
 
 
-    /* Khi rê chuột vào ảnh */
 
     .thumb-item:hover {
         opacity: 1;
@@ -126,15 +119,12 @@
     }
 
 
-    /* Ảnh đang được chọn */
 
     .thumb-item.active {
         opacity: 1;
         border: 2px solid #034722;
     }
 
-
-/* 4. CỘT PHẢI - THÔNG TIN TOUR*/
 
 .tour-hero-content {
     width: 45%;
@@ -143,7 +133,6 @@
 }
 
 
-/* Nhãn khám phá */
 
 .tour-badge {
     display: inline-block;
@@ -157,8 +146,6 @@
 }
 
 
-/* Tên tour */
-
 .tour-title {
     color: #ff8b0e;
     font-size: 32px;
@@ -167,7 +154,6 @@
 }
 
 
-/* Thông tin thời gian và giá */
 
 .tour-meta {
     border-top: 1px solid #c9bda0;
@@ -183,7 +169,6 @@
     }
 
 
-/* Giá tour */
 
 .tour-price {
     color: #f4ca00;
@@ -192,7 +177,6 @@
 }
 
 
-/* Mô tả tour */
 
 .tour-short-desc {
     color: white;
@@ -202,7 +186,6 @@
 }
 
 
-/* 5. NÚT ĐẶT TOUR */
 
 .btn-book-now {
     display: inline-block;

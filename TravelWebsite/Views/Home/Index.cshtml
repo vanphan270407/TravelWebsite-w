@@ -44,15 +44,6 @@
                 </div>
 
                 <div class="input-row">
-
-                    <div class="input-box">
-                        <span class="label">Điểm khởi hành</span>
-                        <input type="text"
-                               name="departure"
-                               placeholder="Nhập điểm khởi hành..."
-                               value="@ViewBag.Departure" />
-                    </div>
-
                     <div class="input-box">
                         <span class="label">Điểm đến</span>
                         <input type="text"
@@ -81,7 +72,6 @@
     </div>
 </div>
 
-<!-- Các tags gợi ý  -->
 
 <div class="suggest-tags">
     <a class="tag" href="@Url.Action("Region", "Tour", new { region = "MienBac" })">
@@ -106,18 +96,38 @@
         {
             foreach (var tour in Model)
             {
-                // Lấy ảnh đầu tiên của Tour, nếu không có thì dùng ảnh mặc định
                 var imagePath = tour.TourImages.FirstOrDefault() != null
                                 ? tour.TourImages.FirstOrDefault().ImagePath
-                                : "/Content/Images/default.jpg"; // Nhớ tạo 1 ảnh default.jpg đề phòng
+                                : "/Content/Images/default.jpg"; 
+                string badgeText = "Tiêu chuẩn";
+                string badgeClass = "badge-standard";
+
+                if (tour.Price < 2000000)
+                {
+                    badgeText = "Giá tốt";
+                    badgeClass = "badge-hot";
+                }
 
                 <div class="tour-card">
-                    <!-- Hiển thị ảnh động từ Database -->
+                    <div class="tour-badge-container">
+                        <span class="tour-badge @badgeClass">@badgeText</span>
+                    </div>
+
                     <img src="@Url.Content(imagePath)" alt="@tour.TourName" />
+
                     <div class="tour-info">
                         <h3>@tour.TourName</h3>
-                        <p class="price">@tour.Price.ToString("N0") VNĐ</p>
-                        <p class="category">Danh mục: @(tour.Category != null ? tour.Category.Name : "Đang cập nhật")</p>
+
+                        <div class="tour-meta-info">
+                            <span><i class="fa fa-map-marker-alt"></i> @(tour.Category != null ? tour.Category.Name : "Đang cập nhật")</span>
+                            <span><i class="fa fa-clock"></i> @tour.DurationDays Ngày @tour.DurationNights Đêm</span>
+                        </div>
+
+                        <div class="tour-price-box">
+                            <span class="price-label">Giá từ:</span>
+                            <p class="price">@tour.Price.ToString("N0") VNĐ</p>
+                        </div>
+
                         <a href="@Url.Action("Details", "Tour", new { id = tour.TourId })" class="btn-detail">Xem chi tiết</a>
                     </div>
                 </div>
@@ -129,3 +139,4 @@
         }
     </div>
 </div>
+<script src="~/Script/random-tour.js"></script>

@@ -10,7 +10,7 @@
 }
 .Loc_tour {
     width: 25%;
-    background-color: #f7eac9; /* Đổi sang tông vàng kem đồng bộ web */
+    background-color: #f7eac9; 
     border: 1px solid #e2d1a8;
     border-radius: 16px;
     padding: 24px 20px;
@@ -19,7 +19,6 @@
     color: #034722;
 }
 
-    /* Tiêu đề "Bộ lọc" */
     .Loc_tour h3,
     .Loc_tour h4 {
         margin: 0 0 16px 0;
@@ -31,7 +30,6 @@
         text-transform: uppercase;
     }
 
-    /* Các form bên trong bộ lọc xếp dọc gọn gàng */
     .Loc_tour form {
         display: flex;
         flex-direction: column;
@@ -40,7 +38,6 @@
         padding-bottom: 16px;
         border-bottom: 1px dashed #c9bda0;
     }
-    /* Nhãn chữ (Từ ngày, Đến ngày, Khoảng giá...) */
     .Loc_tour label,
     .Loc_tour p,
     .Loc_tour span {
@@ -72,7 +69,7 @@
     background-color: rgba(27, 67, 50, 0.08);
     border: 1px solid #1b4332;
     border-radius: 6px;
-    text-decoration: none; /* Bỏ gạch chân mặc định */
+    text-decoration: none; 
 }
 .MAIN_Mien {
     width: 75%;
@@ -82,22 +79,20 @@
     display: grid;
     grid-template-columns: repeat(2, max-content);
     justify-content: center;
-    padding: 30px 20px; /* Tạo khoảng trống trên/dưới 30px, trái/phải 20px so với viền khung vàng */
+    padding: 30px 20px; 
     background-color: #fefcdf;
     border-radius: 16px;
     overflow: hidden;
     gap: 30px;
     min-height: 550px;
 }
-/*Phân trang*/
 .pagination-container {
     display: flex;
-    justify-content: center; /* Căn giữa thanh phân trang */
-    gap: 8px; /* Khoảng cách giữa các nút */
+    justify-content: center;
+    gap: 8px; 
     margin-top: 25px;
 }
 
-/* Từng nút số trang */
 .page-btn {
     padding: 8px 14px;
     background-color: #f7eac9;

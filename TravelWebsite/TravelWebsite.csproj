@@ -352,6 +352,7 @@
     <Content Include="Scripts\Script_Back.js" />
     <Content Include="Scripts\Script_Details.js" />
     <Content Include="Script\home.js" />
+    <Content Include="Script\random-tour.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
